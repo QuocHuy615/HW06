@@ -1,0 +1,36 @@
+ID ca	FR	Nguồn	Tham chiếu / kỹ thuật	Tên ca	Điều kiện trước	Dữ liệu / bước thực hiện	Kết quả mong đợi
+CHK-001	FR-08	AI	FR-08 · Ca chuẩn	Đặt đơn với một sản phẩm	Khách hàng đã đăng nhập; giỏ có một sản phẩm giá 100.000.	Gửi địa chỉ hợp lệ với giỏ hiện tại.	Tạo một đơn cho khách hàng, số tiền 100.000 theo giỏ.
+CHK-002	FR-08	AI	FR-08 · Tính tổng	Nhiều đơn vị cùng sản phẩm	Giỏ có ba đơn vị của một sản phẩm giá 70.000.	Đặt hàng với địa chỉ hợp lệ.	Tổng đơn là 210.000.
+CHK-003	FR-08	AI	FR-08 · Tính tổng	Nhiều dòng, nhiều số lượng	Giỏ có 2 × 50.000 và 3 × 25.000.	Đặt hàng với địa chỉ hợp lệ.	Tổng đơn là 175.000.
+CHK-004	FR-08	AI	FR-08 · Tính tổng	Giỏ vừa đổi số lượng	Giỏ của khách hàng đã cập nhật từ một lên hai đơn vị giá 50.000.	Đặt hàng với giỏ mới nhất.	Tổng đơn là 100.000 theo số lượng hiện hành.
+CHK-005	FR-08	AI	FR-08 · Tính tổng	Giỏ vừa bỏ một dòng	Giỏ đã bỏ dòng 80.000 và còn một dòng 50.000.	Đặt hàng với địa chỉ hợp lệ.	Tổng đơn là 50.000 theo giỏ hiện hành.
+CHK-006	FR-08	AI	FR-08 · API §4.3	Trường total_amount bằng tổng giỏ	Fixture giỏ có tổng 200.000.	Gửi JSON mẫu §4.3 với tổng 200.000.	Nếu request được chấp nhận, tổng lưu phải khớp giá tính từ giỏ. Chính sách chấp nhận khóa cần chốt.
+CHK-007	FR-08	AI	FR-08 · API §4.3	Không gửi total_amount	Fixture giỏ có tổng 200.000.	Gửi body gồm shipping_address và bỏ khóa total_amount.	Theo FR-08 API tự tính được tổng từ giỏ. Audit điểm §4.3 có trường này trong ví dụ.
+CHK-008	FR-08	AI	FR-08 · Phân hoạch total_amount	Tổng trong body là null	Fixture giỏ hợp lệ có tổng dương.	Đặt total_amount là null.	Không lưu null làm tổng. Nếu chấp nhận request, tổng lưu tính theo giỏ.
+CHK-009	FR-08	AI	FR-08 · Phân hoạch total_amount	Tổng trong body là chuỗi số	Fixture giỏ hợp lệ.	Đặt total_amount là chuỗi biểu diễn tổng của fixture.	Không dùng chuỗi client làm nguồn tính tiền. Nếu tạo đơn, tổng từ giỏ.
+CHK-010	FR-08	AI	FR-08 · Phân hoạch total_amount	Tổng trong body là boolean	Fixture giỏ hợp lệ.	Đặt total_amount là true.	Không dùng boolean client làm nguồn tính tiền. Chính sách lỗi hoặc bỏ qua trường cần chốt.
+CHK-011	FR-08	AI	FR-08 · Phân hoạch total_amount	Tổng trong body là object	Fixture giỏ hợp lệ.	Đặt total_amount là một object JSON rỗng.	Không dùng object client làm nguồn tính tiền. Chính sách lỗi hoặc bỏ qua trường cần chốt.
+CHK-012	FR-08	AI	FR-08 · Phân hoạch total_amount	Tổng trong body là mảng	Fixture giỏ hợp lệ.	Đặt total_amount là mảng rỗng.	Không dùng mảng client làm nguồn tính tiền. Chính sách lỗi hoặc bỏ qua trường cần chốt.
+CHK-013	FR-08	AI	FR-08 · Phân hoạch địa chỉ	Địa chỉ Unicode	Khách hàng có giỏ hợp lệ.	Gửi địa chỉ tiếng Việt có dấu.	Đơn tạo thành công, địa chỉ lưu giữ đúng nội dung Unicode.
+CHK-014	FR-08	AI	FR-08 · Phân hoạch địa chỉ	Địa chỉ có dấu gạch và số căn hộ	Khách hàng có giỏ hợp lệ.	Dùng một địa chỉ fixture có số căn hộ, dấu gạch và dấu phẩy.	Lưu đúng nội dung địa chỉ giao hàng.
+CHK-015	FR-08	AI	FR-08 · Phân hoạch địa chỉ	Thiếu khóa shipping_address	Khách hàng không có địa chỉ mặc định và có giỏ hợp lệ.	Gửi JSON không có khóa shipping_address.	Kỳ vọng đề xuất là từ chối tạo đơn thiếu địa chỉ. Cần chốt tính bắt buộc theo đặc tả.
+CHK-016	FR-08	AI	FR-08 · Phân hoạch địa chỉ	Địa chỉ null	Khách hàng có giỏ hợp lệ.	Đặt shipping_address là null.	Kỳ vọng đề xuất là từ chối và giữ nguyên giỏ. Kiểu lỗi cần chốt.
+CHK-017	FR-08	AI	FR-08 · Phân hoạch địa chỉ	Địa chỉ rỗng	Khách hàng có giỏ hợp lệ.	Đặt shipping_address là chuỗi rỗng.	Kỳ vọng đề xuất là từ chối đơn thiếu địa chỉ giao hàng.
+CHK-018	FR-08	AI	FR-08 · Phân hoạch địa chỉ	Địa chỉ chỉ có khoảng trắng	Khách hàng có giỏ hợp lệ.	Đặt shipping_address là ba dấu cách.	Kỳ vọng đề xuất là từ chối địa chỉ không có nội dung.
+CHK-019	FR-08	AI	FR-08 · Phân hoạch địa chỉ	Địa chỉ kiểu số	Khách hàng có giỏ hợp lệ.	Đặt shipping_address là số 123.	Kỳ vọng đề xuất là từ chối giá trị khác chuỗi.
+CHK-020	FR-08	AI	FR-08 · Phân hoạch địa chỉ	Địa chỉ kiểu object	Khách hàng có giỏ hợp lệ.	Gửi một object chứa street thay cho chuỗi địa chỉ.	Kỳ vọng đề xuất là từ chối kiểu ngoài hợp đồng §4.3.
+CHK-021	FR-08	AI	FR-08 · Phân hoạch địa chỉ	Địa chỉ kiểu mảng	Khách hàng có giỏ hợp lệ.	Gửi shipping_address là mảng hai chuỗi.	Kỳ vọng đề xuất là từ chối kiểu ngoài hợp đồng §4.3.
+CHK-022	FR-08	AI	FR-08 · API §4.3	Body JSON rỗng	Khách hàng có giỏ hợp lệ và không có địa chỉ mặc định.	Gửi object JSON rỗng.	Kỳ vọng đề xuất là không tạo đơn. Quy tắc địa chỉ mặc định cần chốt.
+CHK-023	FR-08	AI	FR-08 · API §4.3	JSON sai cú pháp	Khách hàng có giỏ hợp lệ.	Gửi body thiếu dấu đóng ngoặc JSON.	Request bị từ chối và không tạo đơn. Schema lỗi parser cần chốt.
+CHK-024	FR-08	AI	FR-08 · SEC-02	Không có xác thực	Khách hàng chưa đăng nhập.	Gửi request checkout thông thường, thiếu Authorization.	Từ chối truy cập và không tạo đơn. Mã lỗi cụ thể cần chốt.
+CHK-025	FR-08	AI	FR-08 · SEC-02	Token sai định dạng	Không sử dụng token thật.	Kiểm thử hợp đồng với Bearer test-token là chuỗi không phải JWT.	Từ chối truy cập và không tạo đơn.
+CHK-026	FR-08	AI	FR-08 · SEC-02	Tài khoản được xác định theo phiên	Hai khách hàng A và B có fixture giỏ độc lập hợp lệ.	A đặt đơn với phiên của chính mình.	Đơn thuộc A. Giỏ và đơn của B không đổi.
+CHK-027	FR-08	AI	FR-08 · Biên giỏ	Giỏ rỗng trước khi đặt	Khách hàng đã đăng nhập và có giỏ rỗng.	Đặt hàng với địa chỉ hợp lệ.	Kỳ vọng đề xuất là từ chối tạo đơn không có dòng hàng. Audit quy tắc giỏ rỗng.
+CHK-028	FR-08	AI	FR-08 · Hậu điều kiện	Giỏ được xóa sau thành công	Khách hàng có ít nhất một dòng hàng hợp lệ.	Đặt đơn thành công rồi kiểm tra trạng thái giỏ qua fixture.	Giỏ của khách hàng rỗng theo FR-08.
+CHK-029	FR-08	AI	FR-08 · Hậu điều kiện	Giỏ giữ nguyên nếu bị từ chối	Khách hàng có giỏ chứa nhiều dòng và một request bị từ chối.	Ghi nhận trạng thái giỏ trước và sau lỗi.	Kỳ vọng tính nhất quán là giỏ còn nguyên và không có đơn mới.
+CHK-030	FR-08	AI	FR-08 · Hậu điều kiện	Đơn gồm đúng các dòng giỏ	Giỏ có hai dòng sản phẩm khác nhau.	Đặt hàng và kiểm tra thông tin đơn từ fixture đọc.	Dòng sản phẩm và số lượng khớp giỏ trước khi đặt. Cần chốt nguồn quan sát phù hợp.
+CHK-031	FR-08	AI	FR-08 · FR-10	Trạng thái ban đầu của đơn	Khách hàng có giỏ hợp lệ.	Đặt hàng và dùng ID mới để đọc trạng thái fixture.	Đơn mới ở trạng thái pending.
+CHK-032	FR-08	AI	FR-08 · Phân hoạch giỏ	Giỏ của người khác vẫn giữ nguyên	A và B đều có hàng trong giỏ.	A đặt đơn thành công.	Giỏ A rỗng. Giỏ B giữ nguyên đủ các dòng trước đó.
+CHK-033	FR-08	AI	FR-08 · Schema thành công	Định dạng phản hồi	Khách hàng có giỏ và địa chỉ hợp lệ.	Đặt hàng, kiểm tra kiểu nội dung và parse phản hồi.	Phản hồi thành công là JSON parse được. Chính xác mã HTTP và khóa cần chốt.
+CHK-034	FR-08	AI	FR-08 · Schema thành công	Mã đơn tham chiếu bản ghi mới	Khách hàng có giỏ hợp lệ.	Ghi mã trả về và đối chiếu với đơn mới qua fixture đọc.	Định danh trả về khớp đơn mới; tên khóa và kiểu cần chốt vì §4.3 chưa quy định.
+CHK-035	FR-08	AI	FR-08 · Schema lỗi	Lỗi không mang định danh đơn mới	Fixture có một tình huống checkout bị từ chối.	Kiểm tra body phản hồi lỗi.	Không có định danh của đơn mới và không phát sinh đơn. Mã lỗi và bộ khóa lỗi cần chốt.

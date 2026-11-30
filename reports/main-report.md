@@ -33,7 +33,7 @@
 
 | Bước | FR-02 · Login | FR-08 · Checkout | FR-18 · Order status |
 | --- | --- | --- | --- |
-| Sinh ca với AI từng bước (mục tiêu ≥35/API) | [35 ca](../test-cases/generated/fr-02.tsv) | — | — |
+| Sinh ca với AI từng bước (mục tiêu ≥35/API) | [35 ca](../test-cases/generated/fr-02.tsv) | [35 ca](../test-cases/generated/fr-08.tsv) | — |
 | Audit từng ca với verdict và lý do | — | — | — |
 | Sửa ca INVALID/INCOMPLETE | — | — | — |
 | Tự bổ sung ≥5 ca/API và nêu lý do AI bỏ sót | — | — | — |
