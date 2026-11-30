@@ -1,0 +1,9 @@
+HW06 — Lịch sử commit
+Ngày giờ theo múi giờ ghi trong commit.
+Tạo lại sau khi hoàn tất bằng lệnh sau và lưu vào tệp này.
+git log --reverse --date=iso-strict --pretty=format:"%h %ad %s"
+
+b704d2f 2026-11-30T21:09:31+07:00 docs: scaffold HW06 scope and submission report
+a93bc9f 2026-11-30T21:09:56+07:00 docs: adapt HW05 AI audit and critique templates
+1f46fce 2026-11-30T21:11:39+07:00 test: scaffold Excel case tracker and Postman collection
+7b78c82 2026-11-30T21:12:09+07:00 docs: scaffold CI evidence, bug reports and generator design
