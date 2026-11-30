@@ -1,0 +1,36 @@
+ID ca	FR	Nguồn	Tham chiếu / kỹ thuật	Tên ca	Điều kiện trước	Dữ liệu / bước thực hiện	Kết quả mong đợi
+LOGIN-001	FR-02	AI	FR-02 · API §1.2	Đăng nhập khách hàng	Tài khoản thử nghiệm đang hoạt động; bộ đếm 0.	Email đã đăng ký và mật khẩu khớp.	HTTP 200, có token và thông tin đúng tài khoản.
+LOGIN-002	FR-02	AI	FR-02 · API §1.2	Đăng nhập admin	Admin thử nghiệm đang hoạt động; bộ đếm 0.	Email và mật khẩu admin hợp lệ.	HTTP 200, thông tin người dùng tương ứng với tài khoản admin.
+LOGIN-003	FR-02	AI	FR-02 · API §1.2	Email với dấu cộng	Tài khoản fixture có địa chỉ email hợp lệ chứa dấu +.	Dùng địa chỉ đầy đủ đã đăng ký và mật khẩu đúng.	HTTP 200, nhận diện đúng tài khoản đã đăng ký.
+LOGIN-004	FR-02	AI	FR-02 · API §1.2	Email với tên miền con	Tài khoản fixture có email thuộc tên miền con.	Gửi email đã đăng ký và mật khẩu đúng.	HTTP 200, thông tin đúng fixture.
+LOGIN-005	FR-02	AI	FR-02 · Phân hoạch email	Email chưa đăng ký	Email fixture không có trong tập tài khoản.	Dùng email đúng dạng và mật khẩu thử nghiệm.	Không xác thực thành công và không cấp token.
+LOGIN-006	FR-02	AI	FR-02 · Phân hoạch email	Thiếu khóa email	Mật khẩu fixture hợp lệ.	Body chỉ có password.	Không cấp token. Mã lỗi và schema lỗi cần chốt khi audit.
+LOGIN-007	FR-02	AI	FR-02 · Phân hoạch email	Email null	Mật khẩu fixture hợp lệ.	Đặt email là null.	Không cấp token. Mã lỗi và schema lỗi cần chốt khi audit.
+LOGIN-008	FR-02	AI	FR-02 · Phân hoạch email	Email rỗng	Mật khẩu fixture hợp lệ.	Đặt email là chuỗi rỗng.	Không cấp token.
+LOGIN-009	FR-02	AI	FR-02 · Phân hoạch email	Email chỉ chứa khoảng trắng	Mật khẩu fixture hợp lệ.	Đặt email là ba dấu cách.	Không cấp token.
+LOGIN-010	FR-02	AI	FR-02 · Phân hoạch email	Email thiếu ký tự @	Mật khẩu fixture hợp lệ.	Gửi email dạng shopper.example.test.	Không cấp token. Ràng buộc HTML5 trong FR-02 cần phân biệt với validation backend.
+LOGIN-011	FR-02	AI	FR-02 · Phân hoạch email	Email kiểu số	Mật khẩu fixture hợp lệ.	Đặt email là số nguyên 123.	Không cấp token. Mã lỗi và schema lỗi cần chốt khi audit.
+LOGIN-012	FR-02	AI	FR-02 · Phân hoạch email	Email kiểu object	Mật khẩu fixture hợp lệ.	Đặt email là một object JSON chứa trường value.	Không cấp token. Mã lỗi và schema lỗi cần chốt khi audit.
+LOGIN-013	FR-02	AI	FR-02 · Phân hoạch mật khẩu	Mật khẩu sai	Tài khoản thử nghiệm riêng có bộ đếm 0.	Dùng email đúng và một giá trị sai thông thường.	Không cấp token. Bộ đếm tăng đúng 1.
+LOGIN-014	FR-02	AI	FR-02 · Phân hoạch mật khẩu	Mật khẩu sai một chữ hoa	Fixture có mật khẩu đã biết, gồm một chữ hoa.	Thay chữ hoa bằng chữ thường, giữ các ký tự còn lại.	Không cấp token.
+LOGIN-015	FR-02	AI	FR-02 · Phân hoạch mật khẩu	Mật khẩu thừa khoảng trắng	Fixture có mật khẩu không chứa khoảng trắng cuối.	Thêm một dấu cách cuối mật khẩu đúng.	Thông tin xác thực không khớp. Không cấp token.
+LOGIN-016	FR-02	AI	FR-02 · Phân hoạch mật khẩu	Thiếu khóa password	Tài khoản thử nghiệm riêng.	Body chỉ có email.	Không cấp token. Việc tính request thiếu trường là một lượt sai cần chốt.
+LOGIN-017	FR-02	AI	FR-02 · Phân hoạch mật khẩu	Mật khẩu null	Tài khoản thử nghiệm riêng.	Đặt password là null.	Không cấp token. Mã lỗi và schema lỗi cần chốt khi audit.
+LOGIN-018	FR-02	AI	FR-02 · Phân hoạch mật khẩu	Mật khẩu rỗng	Tài khoản thử nghiệm riêng.	Đặt password là chuỗi rỗng.	Không cấp token.
+LOGIN-019	FR-02	AI	FR-02 · Phân hoạch mật khẩu	Mật khẩu kiểu số	Tài khoản thử nghiệm riêng.	Đặt password là số nguyên 123.	Không cấp token và không tự chuyển số thành mật khẩu hợp lệ.
+LOGIN-020	FR-02	AI	FR-02 · Phân hoạch mật khẩu	Mật khẩu kiểu mảng	Tài khoản thử nghiệm riêng.	Đặt password là mảng một chuỗi.	Không cấp token. Mã lỗi và schema lỗi cần chốt khi audit.
+LOGIN-021	FR-02	AI	FR-02 · API §1.2	Body JSON rỗng	Không cần tài khoản.	Gửi object JSON rỗng.	Không cấp token. Mã lỗi và schema lỗi cần chốt khi audit.
+LOGIN-022	FR-02	AI	FR-02 · API §1.2	Body JSON sai cú pháp	Không cần tài khoản.	Gửi tài liệu JSON có dấu đóng ngoặc bị thiếu.	Yêu cầu sai cú pháp bị từ chối và không cấp token. Dạng lỗi parser cần chốt khi audit.
+LOGIN-023	FR-02	AI	FR-02 · Biên khóa tài khoản	Sai lần thứ nhất	Tài khoản kiểm thử riêng ở trạng thái hoạt động; bộ đếm 0.	Gửi một lần mật khẩu sai.	Bộ đếm là 1. Tài khoản vẫn hoạt động.
+LOGIN-024	FR-02	AI	FR-02 · Biên khóa tài khoản	Sai lần thứ hai	Fixture đang hoạt động; có đúng một lần sai liên tiếp.	Gửi thêm một lần mật khẩu sai.	Bộ đếm là 2. Tài khoản vẫn hoạt động.
+LOGIN-025	FR-02	AI	FR-02 · Biên khóa tài khoản	Sai lần thứ ba	Fixture đang hoạt động; có đúng hai lần sai liên tiếp.	Gửi thêm một lần mật khẩu sai.	Tài khoản vào trạng thái tạm khóa theo FR-02.
+LOGIN-026	FR-02	AI	FR-02 · Biên thời gian khóa	Mật khẩu đúng khi còn khóa	Fixture tạm khóa; đồng hồ kiểm thử ở 29 giây sau khi bắt đầu khóa.	Nhập thông tin xác thực đúng.	Không cấp token trước khi hết thời gian khóa. Kiểm tra với đồng hồ có thể kiểm soát.
+LOGIN-027	FR-02	AI	FR-02 · Biên thời gian khóa	Mật khẩu đúng khi đã hết khóa	Fixture vừa hết khóa; đồng hồ kiểm thử ở hơn 30 giây.	Nhập thông tin xác thực đúng.	HTTP 200 và cấp token sau khi hết khóa.
+LOGIN-028	FR-02	AI	FR-02 · Chuyển trạng thái	Đăng nhập đúng ngắt chuỗi sai	Fixture đã có hai lần sai liên tiếp và chưa khóa.	Đăng nhập đúng, sau đó thử sai một lần.	Lượt đúng thành công. Lượt sai kế tiếp được tính là lỗi đầu của chuỗi mới.
+LOGIN-029	FR-02	AI	FR-02 · Chuyển trạng thái	Tài khoản khác độc lập	Fixture A bị khóa; fixture B đang hoạt động.	Đăng nhập đúng bằng B.	B nhận token. Trạng thái khóa của A giữ nguyên.
+LOGIN-030	FR-02	AI	FR-02 · Thông báo xác thực	Lỗi không tiết lộ tài khoản	Có một email fixture đã đăng ký và một email không đăng ký.	So sánh phản hồi sai mật khẩu với phản hồi email không đăng ký.	Thông báo công khai không phân biệt lý do sai thông tin xác thực.
+LOGIN-031	FR-02	AI	FR-02 · API §1.2 · Schema	Kiểu dữ liệu token	Tài khoản thử nghiệm hợp lệ.	Đăng nhập đúng và kiểm tra trường token.	HTTP 200. token là chuỗi JWT không rỗng.
+LOGIN-032	FR-02	AI	FR-02 · API §1.2 · Schema	Kiểu dữ liệu user	Tài khoản thử nghiệm hợp lệ.	Đăng nhập đúng và kiểm tra cấu trúc phản hồi.	user là object và định danh tương ứng với fixture. Tập khóa chính xác cần chốt.
+LOGIN-033	FR-02	AI	FR-02 · API §1.2 · Schema	Định dạng phản hồi thành công	Tài khoản thử nghiệm hợp lệ.	Đăng nhập đúng, kiểm tra Content-Type và parse body.	Body là JSON parse được; có token và user như mô tả §1.2.
+LOGIN-034	FR-02	AI	FR-02 · SEC-01 · Kiểm tra phòng thủ	Bảo vệ bí mật trong phản hồi	Fixture có mật khẩu riêng dùng cho kiểm thử.	Kiểm tra hợp đồng serializer với dữ liệu giả đã biết.	Phản hồi công khai không bao gồm mật khẩu. SEC-01 về lưu trữ cần kiểm tra độc lập, ngoài endpoint.
+LOGIN-035	FR-02	AI	FR-02 · Schema lỗi	Phản hồi thất bại không mang session	Fixture đang hoạt động với thông tin thử nghiệm.	Kiểm tra schema phản hồi khi thông tin xác thực sai.	Phản hồi lỗi không chứa token hoặc object user. Mã HTTP và schema lỗi cần chốt khi audit.

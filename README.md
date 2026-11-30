@@ -43,10 +43,10 @@ Số liệu lấy từ workbook và đối chiếu với báo cáo Newman của 
 
 | API | AI sinh | Tự bổ sung | Đã chạy | Đạt | Không đạt | Lỗi xác minh |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| FR-02 · Đăng nhập | — | — | — | — | — | — |
+| FR-02 · Đăng nhập | 35 | — | — | — | — | — |
 | FR-08 · Đặt hàng | — | — | — | — | — | — |
 | FR-18 · Cập nhật trạng thái đơn | — | — | — | — | — | — |
-| **Tổng · 3 API** | — | — | — | — | — | — |
+| **Tổng · 3 API** | 35 | — | — | — | — | — |
 
 ## Tự chấm
 
