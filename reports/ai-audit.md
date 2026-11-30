@@ -28,6 +28,7 @@ Dòng A01 bên dưới lấy từ HW05 để minh họa cách điền. Hãy xóa
 | (1) Prompt + Tool | (2) AI Output | (3) Verdict | (4) Reasoning (ISTQB) | (5) Student Fix |
 | --- | --- | --- | --- | --- |
 | **Tool: OpenAI Codex**<br>**Time: 16:50 21/11/2026**<br><br>**Prompt:**<br>**"bạn hãy đọc yêu cầu đề bài trên cho hw05 và hướng dẫn tôi làm bài từng phần. source e-shop ở D:\Testing\eshop-sut. bước đầu tiên là làm gì"** | A01 · Phân tích yêu cầu và đề xuất quy trình<br>Đề xuất chuẩn bị workflow, thiết kế Load/Stress/Spike cùng một luồng, thu log và bằng chứng; phát hiện backend reset CSDL khi khởi động. Workflow của HW05. | VALID | Nội dung xác định đúng test basis và ba nhóm endpoint trong HW05 §5–6. Workflow ban đầu là ví dụ đề xuất trước khi phạm vi FR được chốt; chưa phải kết quả thực thi hiệu năng. | **Chốt phạm vi FR-02 → FR-05 → FR-08 → FR-11** cho bài làm. |
+| **HW06-01 · OpenAI Codex**<br>30/11/2026 21:22 (UTC+7, bắt đầu xử lý)<br>Sinh ca theo §6 cho FR-02, FR-08 và FR-18. [Prompt gốc và bản biên tập](ai-interactions.md) | 105 ca nháp, 35 ca/API. Đã lưu vào [workbook](../test-cases/hw06-test-cases.xlsx) và ba commit `c68919b`, `a36af51`, `0ed6664`. | — | — | — |
 
 ## 3. Summary of AI Accuracy
 
