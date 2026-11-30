@@ -45,8 +45,8 @@ Số liệu lấy từ workbook và đối chiếu với báo cáo Newman của 
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | FR-02 · Đăng nhập | 35 | — | — | — | — | — |
 | FR-08 · Đặt hàng | 35 | — | — | — | — | — |
-| FR-18 · Cập nhật trạng thái đơn | — | — | — | — | — | — |
-| **Tổng · 3 API** | 70 | — | — | — | — | — |
+| FR-18 · Cập nhật trạng thái đơn | 35 | — | — | — | — | — |
+| **Tổng · 3 API** | 105 | — | — | — | — | — |
 
 ## Tự chấm
 

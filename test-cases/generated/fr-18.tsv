@@ -1,0 +1,36 @@
+ID ca	FR	Nguồn	Tham chiếu / kỹ thuật	Tên ca	Điều kiện trước	Dữ liệu / bước thực hiện	Kết quả mong đợi
+ORD-001	FR-18	AI	FR-18 · FR-10 · Chuyển trạng thái	Xác nhận đơn đang chờ	Admin thử nghiệm; đơn pending.	Gửi mã đơn fixture và status confirmed.	Cập nhật đúng đơn thành confirmed.
+ORD-002	FR-18	AI	FR-18 · FR-10 · Chuyển trạng thái	Hủy đơn đang chờ	Admin thử nghiệm; đơn pending.	Gửi mã đơn fixture và status canceled.	Cập nhật đúng đơn thành canceled.
+ORD-003	FR-18	AI	FR-18 · FR-10 · Chuyển trạng thái	Bắt đầu giao hàng	Admin thử nghiệm; đơn confirmed.	Gửi mã đơn fixture và status shipping.	Cập nhật đúng đơn thành shipping.
+ORD-004	FR-18	AI	FR-18 · FR-10 · Chuyển trạng thái	Hủy đơn đã xác nhận	Admin thử nghiệm; đơn confirmed.	Gửi mã đơn fixture và status canceled.	Cập nhật đúng đơn thành canceled.
+ORD-005	FR-18	AI	FR-18 · FR-10 · Chuyển trạng thái	Hoàn tất giao hàng	Admin thử nghiệm; đơn shipping.	Gửi mã đơn fixture và status delivered.	Cập nhật đúng đơn thành delivered.
+ORD-006	FR-18	AI	FR-18 · FR-10 · Chuỗi hợp lệ	Đi hết luồng giao hàng	Admin thử nghiệm; mỗi bước dùng cùng đơn pending ban đầu.	Lần lượt yêu cầu confirmed, shipping, delivered.	Mỗi bước thành công theo thứ tự và kết thúc ở delivered.
+ORD-007	FR-18	AI	FR-18 · FR-10 · Chuyển sai	Nhảy qua xác nhận	Admin thử nghiệm; đơn pending.	Đề nghị chuyển trực tiếp sang shipping.	Từ chối với thông báo phù hợp. Đơn vẫn pending.
+ORD-008	FR-18	AI	FR-18 · FR-10 · Chuyển sai	Nhảy thẳng tới hoàn tất	Admin thử nghiệm; đơn pending.	Đề nghị chuyển trực tiếp sang delivered.	Từ chối. Đơn vẫn pending.
+ORD-009	FR-18	AI	FR-18 · FR-10 · Chuyển sai	Lùi đơn đã xác nhận	Admin thử nghiệm; đơn confirmed.	Đề nghị chuyển thành pending.	Từ chối. Đơn vẫn confirmed.
+ORD-010	FR-18	AI	FR-18 · FR-10 · Chuyển sai	Bỏ qua đang giao	Admin thử nghiệm; đơn confirmed.	Đề nghị chuyển thành delivered.	Từ chối. Đơn vẫn confirmed.
+ORD-011	FR-18	AI	FR-18 · FR-10 · Chuyển sai	Lùi đơn đang giao về confirmed	Admin thử nghiệm; đơn shipping.	Đề nghị chuyển thành confirmed.	Từ chối. Đơn vẫn shipping.
+ORD-012	FR-18	AI	FR-18 · FR-10 · Chuyển sai	Lùi đơn đang giao về pending	Admin thử nghiệm; đơn shipping.	Đề nghị chuyển thành pending.	Từ chối. Đơn vẫn shipping.
+ORD-013	FR-18	AI	FR-18 · FR-10 · Trạng thái kết thúc	Mở lại đơn đã giao	Admin thử nghiệm; đơn delivered.	Đề nghị chuyển lại shipping.	Từ chối. Đơn vẫn delivered.
+ORD-014	FR-18	AI	FR-18 · FR-10 · Trạng thái kết thúc	Hủy đơn đã giao	Admin thử nghiệm; đơn delivered.	Đề nghị chuyển thành canceled.	Từ chối. Đơn vẫn delivered.
+ORD-015	FR-18	AI	FR-18 · FR-10 · Trạng thái kết thúc	Mở lại đơn đã hủy	Admin thử nghiệm; đơn canceled.	Đề nghị chuyển lại pending.	Từ chối. Đơn vẫn canceled.
+ORD-016	FR-18	AI	FR-18 · FR-10 · Trạng thái kết thúc	Xác nhận lại đơn đã hủy	Admin thử nghiệm; đơn canceled.	Đề nghị chuyển sang confirmed.	Từ chối. Đơn vẫn canceled.
+ORD-017	FR-18	AI	FR-18 · FR-10 · Trạng thái lặp	Gửi lại trạng thái hiện tại	Admin thử nghiệm; đơn confirmed.	Đề nghị confirmed cho đơn đã confirmed.	Đơn vẫn confirmed. Audit xem trả lỗi hay chấp nhận thao tác không đổi.
+ORD-018	FR-18	AI	FR-18 · FR-10 · Điểm cần audit	Admin hủy khi đang giao	Admin thử nghiệm; đơn shipping.	Đối chiếu hợp đồng cho đề nghị hủy của admin.	Cần chốt kỳ vọng trước khi chạy vì sơ đồ FR-10 và ghi chú về quyền admin chưa rõ.
+ORD-019	FR-18	AI	FR-18 · API §6.2 · Phân hoạch id	ID nguyên dương không tồn tại	Admin thử nghiệm; có mã fixture được xác nhận chưa sử dụng.	Gửi mã không tồn tại với status confirmed.	Từ chối và không tạo bản ghi. Mã HTTP cụ thể cần chốt.
+ORD-020	FR-18	AI	FR-18 · API §6.2 · Biên id	ID bằng 0	Admin thử nghiệm; fixture không có đơn mã 0.	Gửi id 0 với status confirmed.	Từ chối. Cần phân biệt định dạng không hợp lệ và ID không tồn tại.
+ORD-021	FR-18	AI	FR-18 · API §6.2 · Biên id	ID âm	Admin thử nghiệm.	Gửi id -1 với status confirmed.	Từ chối và không thay đổi đơn. Mã lỗi cần chốt.
+ORD-022	FR-18	AI	FR-18 · API §6.2 · Phân hoạch id	ID dạng số thập phân	Admin thử nghiệm.	Gửi id 1.5 với status confirmed.	Kỳ vọng đề xuất là từ chối ID không nguyên.
+ORD-023	FR-18	AI	FR-18 · API §6.2 · Phân hoạch id	ID dạng chữ	Admin thử nghiệm.	Gửi id sample-order với status confirmed.	Từ chối và không thay đổi đơn. Mã lỗi cần chốt.
+ORD-024	FR-18	AI	FR-18 · API §6.2 · Phân hoạch status	Thiếu khóa status	Admin thử nghiệm; đơn pending.	Gửi object JSON rỗng.	Từ chối. Đơn vẫn pending.
+ORD-025	FR-18	AI	FR-18 · API §6.2 · Phân hoạch status	Status null	Admin thử nghiệm; đơn pending.	Đặt status là null.	Từ chối giá trị ngoài tập trạng thái. Đơn vẫn pending.
+ORD-026	FR-18	AI	FR-18 · API §6.2 · Phân hoạch status	Status rỗng	Admin thử nghiệm; đơn pending.	Đặt status là chuỗi rỗng.	Từ chối. Đơn vẫn pending.
+ORD-027	FR-18	AI	FR-18 · API §6.2 · Phân hoạch status	Status không thuộc enum	Admin thử nghiệm; đơn pending.	Đặt status là chuỗi archived.	Từ chối. Đơn vẫn pending.
+ORD-028	FR-18	AI	FR-18 · API §6.2 · Phân hoạch status	Status viết hoa	Admin thử nghiệm; đơn pending.	Đặt status là CONFIRMED.	Kỳ vọng đề xuất là enum phân biệt hoa thường. Cần chốt quy tắc chuẩn hóa.
+ORD-029	FR-18	AI	FR-18 · API §6.2 · Phân hoạch status	Status kiểu số	Admin thử nghiệm; đơn pending.	Đặt status là số nguyên 1.	Từ chối vì sai kiểu theo hợp đồng. Đơn vẫn pending.
+ORD-030	FR-18	AI	FR-18 · API §6.2 · Phân hoạch status	Status kiểu mảng	Admin thử nghiệm; đơn pending.	Đặt status là mảng chứa một phần tử confirmed.	Từ chối vì sai kiểu theo hợp đồng. Đơn vẫn pending.
+ORD-031	FR-18	AI	FR-18 · SEC-02 · Xác thực	Thiếu Authorization	Không có phiên đăng nhập; đơn thử nghiệm pending.	Gửi yêu cầu cập nhật thông thường không có header Authorization.	Từ chối truy cập. Không đổi trạng thái đơn.
+ORD-032	FR-18	AI	FR-18 · SEC-02 · Xác thực	Token sai định dạng	Đơn thử nghiệm pending.	Kiểm tra hợp đồng với Bearer test-token là chuỗi không phải JWT.	Từ chối truy cập. Không đổi trạng thái đơn.
+ORD-033	FR-18	AI	FR-12 · SEC-03 · Hợp đồng phân quyền	Yêu cầu quyền admin	Môi trường mock hoặc kiểm thử cổng phân quyền với hai danh tính giả.	Kiểm tra chính sách truy cập theo vai trò cho thao tác cập nhật trạng thái.	Chỉ vai trò admin đủ điều kiện. Kiểm chứng trên mock hoặc lớp phân quyền.
+ORD-034	FR-18	AI	FR-18 · Schema thành công	Kiểu phản hồi khi chuyển hợp lệ	Admin thử nghiệm; đơn pending.	Chuyển đến confirmed và kiểm tra Content-Type, body.	Phản hồi thành công parse được theo hợp đồng. Tập khóa chính xác cần chốt.
+ORD-035	FR-18	AI	FR-18 · Schema lỗi	Kiểu phản hồi khi chuyển không hợp lệ	Admin thử nghiệm; đơn pending.	Đề nghị chuyển đến shipping và kiểm tra phản hồi.	Trả lỗi có thông báo theo FR-10. Mã HTTP, kiểu nội dung và khóa lỗi cần chốt.
