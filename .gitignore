@@ -1,0 +1,11 @@
+# Đề môn học được giữ làm tài liệu tham chiếu cục bộ.
+/specs/*.pdf
+
+# Cấu hình và dữ liệu cục bộ có thể chứa thông tin xác thực.
+.env
+.env.*
+*.local.postman_environment.json
+/node_modules/
+
+# Gói nộp được tạo sau khi hoàn tất báo cáo và bằng chứng.
+/submission/*.zip
