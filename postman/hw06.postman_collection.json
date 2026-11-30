@@ -1,0 +1,37 @@
+{
+  "info": {
+    "name": "HW06 | EShop API Testing",
+    "description": "Khung ca kiểm thử cho FR-02, FR-08 và FR-18.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const studentId = pm.variables.get(\"studentId\");",
+          "if (!studentId) {",
+          "    throw new Error(\"Thiếu biến môi trường studentId.\");",
+          "}",
+          "pm.request.headers.upsert({ key: \"X-Student-Id\", value: String(studentId) });",
+          "console.info(\"X-Student-Id\", studentId);"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Pool A · FR-02 · POST /api/login",
+      "item": []
+    },
+    {
+      "name": "Pool B · FR-08 · POST /api/checkout",
+      "item": []
+    },
+    {
+      "name": "Pool C · FR-18 · PUT /api/admin/orders/:id/status",
+      "item": []
+    }
+  ]
+}
