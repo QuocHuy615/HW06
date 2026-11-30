@@ -1,5 +1,22 @@
 # Nhật ký tương tác AI · HW06
 
+## HW06-00 · Chọn ba API
+
+**Công cụ** OpenAI Codex
+**Ngày** 30/11/2026 (UTC+7, chưa ghi nhận giờ)
+
+**Câu đã gửi ban đầu**
+
+> hãy đọc yêu cầu đề bài trong specs và dựa vào repo eshop sẽ kiểm thử D:\Testing\eshop-sut chọn cho tôi 3 API để làm bài này
+
+**Câu ghi trong bảng AI Audit do sinh viên cung cấp khi cập nhật log**
+
+> hãy đọc yêu cầu đề bài trong specs và dựa vào repo eshop sẽ kiểm thử D:\Testing\eshop-sut chọn cho tôi 3 API thuộc 3 pool để làm bài này
+
+**Đầu ra AI** Chọn một API từ mỗi Pool A, B và C. Sinh viên xác nhận FR-02, FR-08 và FR-18 ở lượt sau. [Phạm vi](../README.md).
+
+## HW06-01 · Sinh ca kiểm thử
+
 **Công cụ** OpenAI Codex
 **Ngày và giờ bắt đầu xử lý ghi nhận** 30/11/2026 21:22 (Asia/Saigon)
 
