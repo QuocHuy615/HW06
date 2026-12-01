@@ -56,3 +56,16 @@ Bản dưới đây diễn đạt đầy đủ yêu cầu của lượt trên đ
 - **Các bước sinh ca** Liệt kê ca cho các bước chuyển hợp lệ và các trạng thái đích không cho phép. Phân hoạch id và status. Sau đó bổ sung điều kiện xác thực, hợp đồng phân quyền và schema.
 - **Đầu ra AI** [35 ca gốc](../test-cases/generated/fr-18.tsv), từ ORD-001 đến ORD-035.
 - **Điểm cần rà soát** Việc admin hủy đơn đang giao cần chốt giữa sơ đồ FR-10 và ghi chú. Ca SEC-03 mô tả kiểm chứng hợp đồng vai trò trên mock hoặc lớp phân quyền. Schema phản hồi chính xác cần làm rõ.
+
+## HW06-02 · Đối soát kết quả Newman và CI
+
+**Công cụ** OpenAI Codex
+**Ngày** 01/12/2026 (UTC+7)
+
+**Câu đã gửi**
+
+> làm cho tôi
+
+Yêu cầu tiếp nối hướng dẫn đối soát kết quả, báo cáo lỗi và cấu hình CI/CD sau khi sinh viên đã chạy Newman và Postman.
+
+**Đầu ra AI** Đối chiếu 123 ca giữa workbook và báo cáo gốc, phân loại 21 ca không đạt, cập nhật tài liệu và workbook. Thêm workflow smoke và chạy hai mẫu Newman cục bộ trên EShop riêng. Hỗ trợ bản nháp AI Critique và giả mã. [Bằng chứng thực thi](../evidence/newman/run-01/case-results.html) · [Báo cáo CI/CD](ci-cd.md)

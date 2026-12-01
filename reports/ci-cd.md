@@ -2,20 +2,27 @@
 
 ## Cấu hình pipeline
 
-| Hạng mục | Giá trị thực tế |
+| Hạng mục | Cấu hình |
 | --- | --- |
-| Repo và đường dẫn workflow | — |
-| Sự kiện kích hoạt và runner | — |
-| Phiên bản SUT và cách khởi động backend | — |
-| Cách chuẩn bị dữ liệu cho mỗi lượt chạy | — |
-| Cách truyền cấu hình môi trường và `X-Student-Id` | — |
-| Lệnh Newman và cách lưu báo cáo HTML | — |
+| Workflow | [EShop API smoke](../.github/workflows/api-smoke.yml) |
+| Sự kiện kích hoạt | Push khi workflow, collection smoke hoặc script fixture thay đổi. Có thể kích hoạt thủ công. |
+| Runner | Ubuntu, Node.js 22, Newman 6.2.3 và htmlextra 1.23.1. |
+| Backend | Checkout EShop commit `85af3ba875c88283615e22cb108f13e2fccaf0e9` vào thư mục riêng, cài theo lockfile rồi chạy trên loopback. |
+| Dữ liệu | [Script fixture](../scripts/prepare-ci-env.py) tạo hai danh tính ngẫu nhiên trong SQLite của bản chạy riêng và ghi environment tạm. |
+| Phạm vi | [Collection smoke](../postman/hw06-smoke.postman_collection.json) có 6 request và 11 assertion, kiểm tra luồng đăng nhập, đặt đơn, admin xác nhận và đối chiếu trạng thái. |
+| Bằng chứng | Newman sinh HTML đã ẩn header và body. Workflow giữ mã thoát của Newman và tải HTML lên cả lượt đạt và lượt lỗi. |
 
-## Hai lượt chạy mẫu
+## Hai mẫu đã chạy cục bộ
 
-| Kịch bản theo đề | Commit | Liên kết CI | Kết quả thực tế | Ảnh |
-| --- | --- | --- | --- | --- |
-| Toàn bộ ca kiểm thử đạt | — | — | — | — |
-| Có đúng một ca kiểm thử không đạt | — | — | — | — |
+| Kịch bản | Commit | Kết quả Newman | Báo cáo |
+| --- | --- | --- | --- |
+| Smoke đạt toàn bộ | `56fcb12` | 11/11 assertion đạt, exit 0 | [HTML lượt đạt](../evidence/ci/local-pass/newman.html) |
+| Smoke có đúng một assertion không đạt | `a8f3219` · `codex/ci-one-failure` | 10/11 đạt, exit 1. Assertion HTTP của bước FR-18 được đổi từ 200 sang 201 để minh họa pipeline bắt lỗi. | [HTML lượt không đạt](../evidence/ci/local-fail/newman.html) |
 
-Với lượt có một ca không đạt, ghi ID ca và lý do từ kết quả CI. Dùng cùng bộ ca đã xác định phạm vi trong báo cáo chính. Lưu ảnh và báo cáo HTML của mỗi lượt dưới `evidence/ci/`.
+Các số liệu trên do Newman chạy với backend EShop thật trong checkout riêng trên máy cục bộ. Bộ 123 ca đầy đủ có 21 ca không đạt trong [run-01](../evidence/newman/run-01/case-results.html). Hai mẫu smoke chỉ chứng minh luồng chính và cách Newman truyền trạng thái thành công/thất bại.
+
+## Trạng thái GitHub Actions
+
+Hai commit mẫu hiện ở repo cục bộ. Chưa có URL lượt chạy hoặc ảnh trên GitHub Actions. Báo cáo Newman thô có dữ liệu xác thực trong lịch sử Git cục bộ, nên cần bản lịch sử công bố đã làm sạch trước khi gửi lên repo công khai.
+
+[Tài liệu workflow GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) · [Cấu hình reporter htmlextra](https://github.com/DannyDainton/newman-reporter-htmlextra)
