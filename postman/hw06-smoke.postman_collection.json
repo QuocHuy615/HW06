@@ -1,0 +1,252 @@
+{
+  "info": {
+    "name": "HW06 · Newman smoke",
+    "description": "Luồng thành công qua FR-02, FR-08, FR-18 trên EShop CI riêng.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "expectedAdminStatus",
+      "value": "200"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const studentId = pm.environment.get(\"studentId\");",
+          "if (!studentId) throw new Error(\"Missing studentId\");",
+          "pm.request.headers.upsert({key:\"X-Student-Id\", value:studentId});"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "FR-02 · Đăng nhập customer",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", function () { pm.response.to.have.status(200); });",
+              "const result = pm.response.json();",
+              "pm.test(\"Có JWT và đúng vai trò\", function () {",
+              "    pm.expect(result.token).to.be.a(\"string\").and.not.be.empty;",
+              "    pm.expect(result.user.role).to.equal(\"user\");",
+              "});",
+              "if (result.token) pm.collectionVariables.set(\"customerToken\", result.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{customerEmail}}\",\"password\":\"{{customerPassword}}\"}"
+        }
+      }
+    },
+    {
+      "name": "FR-02 · Đăng nhập admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", function () { pm.response.to.have.status(200); });",
+              "const result = pm.response.json();",
+              "pm.test(\"Có JWT và đúng vai trò\", function () {",
+              "    pm.expect(result.token).to.be.a(\"string\").and.not.be.empty;",
+              "    pm.expect(result.user.role).to.equal(\"admin\");",
+              "});",
+              "if (result.token) pm.collectionVariables.set(\"adminToken\", result.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{adminEmail}}\",\"password\":\"{{adminPassword}}\"}"
+        }
+      }
+    },
+    {
+      "name": "Chuẩn bị giỏ hàng fixture",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/cart",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{customerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}"
+        }
+      }
+    },
+    {
+      "name": "FR-08 · Đặt đơn hợp lệ",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", function () { pm.response.to.have.status(200); });",
+              "const result = pm.response.json();",
+              "pm.test(\"Có mã đơn nguyên dương\", function () {",
+              "    pm.expect(Number.isInteger(result.orderId) && result.orderId > 0).to.equal(true);",
+              "});",
+              "if (result.orderId) pm.collectionVariables.set(\"orderId\", result.orderId);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/checkout",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{customerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"total_amount\":30000000,\"shipping_address\":\"Địa chỉ kiểm thử CI\"}"
+        }
+      }
+    },
+    {
+      "name": "FR-18 · Admin xác nhận đơn",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", function () { pm.response.to.have.status(Number(pm.variables.get(\"expectedAdminStatus\"))); });",
+              "pm.test(\"Phản hồi là JSON có thông báo\", function () {",
+              "    pm.expect(pm.response.json().message).to.be.a(\"string\").and.not.be.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"confirmed\"}"
+        }
+      }
+    },
+    {
+      "name": "Đối chiếu trạng thái đơn",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", function () { pm.response.to.have.status(200); });",
+              "const orderId = Number(pm.collectionVariables.get(\"orderId\"));",
+              "const order = pm.response.json().find(function (entry) { return entry.id === orderId; });",
+              "pm.test(\"Đơn có trạng thái confirmed\", function () {",
+              "    pm.expect(order && order.status).to.equal(\"confirmed\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/orders/my-orders",
+        "header": [],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{customerToken}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

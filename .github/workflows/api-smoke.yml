@@ -1,0 +1,58 @@
+name: EShop API smoke
+
+on:
+  push:
+    paths:
+      - '.github/workflows/api-smoke.yml'
+      - 'postman/hw06-smoke.postman_collection.json'
+      - 'scripts/prepare-ci-env.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Check out EShop SUT
+        uses: actions/checkout@v6
+        with:
+          repository: ttbhanh/eshop-sut
+          ref: 85af3ba875c88283615e22cb108f13e2fccaf0e9
+          path: eshop-sut
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: |
+          npm ci --prefix eshop-sut/backend
+          npm install -g newman@6.2.3 newman-reporter-htmlextra@1.23.1
+
+      - name: Start EShop and run Newman
+        shell: bash
+        run: |
+          node eshop-sut/backend/server.js > "$RUNNER_TEMP/hw06-backend.log" 2>&1 &
+          backend_pid=$!
+          trap 'kill "$backend_pid" 2>/dev/null || true; rm -f "$RUNNER_TEMP/hw06.postman_environment.json"' EXIT
+          python scripts/prepare-ci-env.py eshop-sut/backend/database.sqlite "$RUNNER_TEMP/hw06.postman_environment.json"
+          mkdir -p artifacts
+          newman run postman/hw06-smoke.postman_collection.json \
+            -e "$RUNNER_TEMP/hw06.postman_environment.json" \
+            -r cli,htmlextra \
+            --reporter-htmlextra-skipSensitiveData \
+            --reporter-htmlextra-export artifacts/newman.html
+
+      - name: Save Newman HTML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-smoke
+          path: artifacts/newman.html
+          if-no-files-found: warn
