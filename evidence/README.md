@@ -18,7 +18,8 @@ Dùng cùng ID ca/lỗi giữa workbook, Newman, Markdown và GitHub Issues. Ki�
 | Ảnh | Nội dung và nguồn |
 | --- | --- |
 | [Tổng hợp Newman run-01](newman/run-01/summary.jpg) | 123 ca, 102 đạt, 21 không đạt. Chụp bản HTML trích từ JSON gốc. |
-| [Header X-Student-Id](newman/run-01/student-id-header.jpg) | Xác minh theo từng phương thức HTTP trên 183 request từ Newman. Ảnh Postman Console cần thu riêng. |
+| [Postman Console](postman/01-student-id-console.png) | Ảnh gốc do sinh viên chụp. Có log pre-request, header gửi đi và HTTP 200 tại localhost:3000. |
+| [Header X-Student-Id trong Newman](newman/run-01/student-id-header.jpg) | Xác minh theo từng phương thức HTTP trên 183 request từ Newman. |
 | [Bảy lỗi đã ghi nhận](issues/newman-findings.jpg) | Mã HTTP và assertion lỗi của các ca đại diện, trích từ JSON Newman. |
 | [Smoke cục bộ đạt](ci/local-pass/dashboard.jpg) | Dashboard htmlextra của lượt 11/11 assertion đạt. |
 | [Smoke cục bộ không đạt](ci/local-fail/dashboard.jpg) | Dashboard htmlextra có một assertion lỗi. |

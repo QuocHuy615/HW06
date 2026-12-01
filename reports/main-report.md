@@ -27,7 +27,7 @@
 | Phiên bản Postman/Newman | Newman 6.2.3 có trên máy khi đối soát. Phiên bản Postman chưa ghi nhận. |
 | Nguồn và cách khởi tạo dữ liệu thử nghiệm | Folder Setup & Fixtures và request chuẩn bị trong từng nhóm FR. |
 | Biến dùng để liên kết JWT và mã đơn | Biến collection liên kết bước đăng nhập, checkout và xác minh đơn. |
-| Bằng chứng header `X-Student-Id` | [Ảnh đối chiếu JSON Newman](../evidence/newman/run-01/student-id-header.jpg) ghi đúng giá trị ở 183/183 request. Chưa có ảnh Postman Console trong repo. |
+| Bằng chứng header `X-Student-Id` | [Ảnh Postman Console](../evidence/postman/01-student-id-console.png) ghi log pre-request, header gửi đi và HTTP 200 ở request SETUP-08. [JSON Newman](../evidence/newman/run-01/student-id-header.jpg) xác nhận header đúng ở 183/183 request. |
 
 ## 3. Quy trình cho từng API
 
@@ -46,7 +46,7 @@
 
 | Lượt chạy | Host | Commit collection | Báo cáo Newman HTML | Ảnh Postman Console |
 | --- | --- | --- | --- | --- |
-| run-01 · 21:15:11 UTC+7 | `http://localhost:3000` | `5de57fc` | [Bản HTML đã lọc dữ liệu nhạy cảm](../evidence/newman/run-01/case-results.html) · [Ảnh tổng hợp](../evidence/newman/run-01/summary.jpg) | Chưa có trong repo |
+| run-01 · 21:15:11 UTC+7 | `http://localhost:3000` | `5de57fc` | [Bản HTML đã lọc dữ liệu nhạy cảm](../evidence/newman/run-01/case-results.html) · [Ảnh tổng hợp](../evidence/newman/run-01/summary.jpg) | [Ảnh Postman Console, lượt kiểm tra riêng](../evidence/postman/01-student-id-console.png) |
 
 Newman ghi nhận **183 request**, **222 assertion** và **32 assertion lỗi**. Gộp request xác minh theo ID ca cho kết quả **123 ca**, gồm **102 đạt**, **21 không đạt** và **0 bị chặn**. Các request chuẩn bị riêng được tính vào tổng request.
 
