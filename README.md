@@ -39,14 +39,14 @@ Sau ba API, lưu cấu hình và bằng chứng CI/CD, hoàn thiện báo cáo v
 
 ## Tổng hợp kiểm thử
 
-Số liệu lấy từ workbook và đối chiếu với báo cáo Newman của lượt chạy được chọn.
+Số liệu theo ID ca đã đối chiếu giữa workbook và [Newman run-01](evidence/newman/run-01/case-results.html). Hai quan sát checkout đang chờ chốt yêu cầu. [Báo cáo lỗi](reports/bug-report.md)
 
 | API | AI sinh | Tự bổ sung | Đã chạy | Đạt | Không đạt | Lỗi xác minh |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| FR-02 · Đăng nhập | 35 | — | — | — | — | — |
-| FR-08 · Đặt hàng | 35 | — | — | — | — | — |
-| FR-18 · Cập nhật trạng thái đơn | 35 | — | — | — | — | — |
-| **Tổng · 3 API** | 105 | — | — | — | — | — |
+| FR-02 · Đăng nhập | 35 | 6 | 41 | 37 | 4 | 3 |
+| FR-08 · Đặt hàng | 35 | 6 | 41 | 28 | 13 | 2 |
+| FR-18 · Cập nhật trạng thái đơn | 35 | 6 | 41 | 37 | 4 | 2 |
+| **Tổng · 3 API** | 105 | 18 | 123 | 102 | 21 | 7 |
 
 ## Tự chấm
 

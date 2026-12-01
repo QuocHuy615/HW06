@@ -7,7 +7,7 @@
 | Lớp | 23-31 |
 | Repo bài làm công khai | — |
 | Phiên bản SUT (commit) | — |
-| Ngày báo cáo | — |
+| Ngày báo cáo | 01/12/2026 |
 
 ## 1. Phạm vi và cơ sở kiểm thử
 
@@ -23,22 +23,22 @@
 
 | Hạng mục | Giá trị thực tế |
 | --- | --- |
-| Host, cổng và phiên bản runtime | — |
-| Phiên bản Postman/Newman | — |
-| Nguồn và cách khởi tạo dữ liệu thử nghiệm | — |
-| Biến dùng để liên kết JWT và mã đơn | — |
-| Bằng chứng header `X-Student-Id` | — |
+| Host, cổng và phiên bản runtime | localhost:3000. Phiên bản runtime của lượt gốc chưa được ghi trong báo cáo JSON. |
+| Phiên bản Postman/Newman | Newman 6.2.3 có trên máy khi đối soát. Phiên bản Postman chưa ghi nhận. |
+| Nguồn và cách khởi tạo dữ liệu thử nghiệm | Folder Setup & Fixtures và request chuẩn bị trong từng nhóm FR. |
+| Biến dùng để liên kết JWT và mã đơn | Biến collection liên kết bước đăng nhập, checkout và xác minh đơn. |
+| Bằng chứng header `X-Student-Id` | JSON gốc ghi đúng giá trị ở 183/183 request. Chưa có ảnh Postman Console trong repo. |
 
 ## 3. Quy trình cho từng API
 
 | Bước | FR-02 · Login | FR-08 · Checkout | FR-18 · Order status |
 | --- | --- | --- | --- |
 | Sinh ca với AI từng bước (mục tiêu ≥35/API) | [35 ca](../test-cases/generated/fr-02.tsv) | [35 ca](../test-cases/generated/fr-08.tsv) | [35 ca](../test-cases/generated/fr-18.tsv) |
-| Audit từng ca với verdict và lý do | — | — | — |
-| Sửa ca INVALID/INCOMPLETE | — | — | — |
-| Tự bổ sung ≥5 ca/API và nêu lý do AI bỏ sót | — | — | — |
-| Thực thi và ghi lại đối chiếu mong đợi/thực tế | — | — | — |
-| Lỗi đã xác minh và bằng chứng | — | — | — |
+| Audit từng ca với verdict và lý do | `9bb7617` | `c0699e9` | `4282948` |
+| Sửa ca INVALID/INCOMPLETE | Xem workbook | Xem workbook | Xem workbook |
+| Tự bổ sung ≥5 ca/API và nêu lý do AI bỏ sót | 6 ca · `5d59ae2` | 6 ca · `6cd2d67` | 6 ca · `4980489` |
+| Thực thi và ghi lại đối chiếu mong đợi/thực tế | 37/41 đạt | 28/41 đạt | 37/41 đạt |
+| Lỗi đã xác minh và bằng chứng | BUG-01 đến BUG-03 | BUG-04, BUG-05 | BUG-08, BUG-09 |
 
 [Workbook ca kiểm thử](../test-cases/hw06-test-cases.xlsx) là bảng truy vết chi tiết. Ghi ID ca, nguồn yêu cầu, verdict audit, bản chỉnh sửa và kết quả thực thi theo cùng ID.
 
@@ -46,13 +46,17 @@
 
 | Lượt chạy | Host | Commit collection | Báo cáo Newman HTML | Ảnh Postman Console |
 | --- | --- | --- | --- | --- |
-| — | — | — | — | — |
+| run-01 · 21:15:11 UTC+7 | `http://localhost:3000` | `5de57fc` | [Bản HTML đã lọc dữ liệu nhạy cảm](../evidence/newman/run-01/case-results.html) | Chưa có trong repo |
+
+Newman ghi nhận **183 request**, **222 assertion** và **32 assertion lỗi**. Gộp request xác minh theo ID ca cho kết quả **123 ca**, gồm **102 đạt**, **21 không đạt** và **0 bị chặn**. Các request chuẩn bị riêng được tính vào tổng request.
 
 ### Tính năng Postman đã sử dụng
 
 | Tính năng | Cách áp dụng | Bằng chứng |
 | --- | --- | --- |
-| — | — | — |
+| Collection và folder | Nhóm setup và ba nhóm FR | [Collection](../postman/hw06.postman_collection.json) |
+| Biến và environment | Tham số hóa hostname, MSSV và dữ liệu liên kết các bước | [Environment mẫu](../postman/eshop.example.postman_environment.json) |
+| Pre-request và test scripts | Gắn header, kiểm tra HTTP và hậu điều kiện | [Bản trích xuất Newman](../evidence/newman/run-01/case-results.html) |
 
 ### Tổng hợp và báo cáo lỗi
 

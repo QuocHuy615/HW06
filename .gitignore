@@ -9,3 +9,8 @@
 
 # Gói nộp được tạo sau khi hoàn tất báo cáo và bằng chứng.
 /submission/*.zip
+
+# Tệp tạm của Excel và báo cáo Newman thô có dữ liệu xác thực.
+/test-cases/~$*.xlsx
+/evidence/newman/*/report.json
+/evidence/newman/*/report.html

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8">
+<title>HW06 · Kết quả Newman run-01</title>
+<style>
+body { font: 16px system-ui, sans-serif; max-width: 980px; margin: 32px auto; padding: 0 16px; color: #172633; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #dae2e9; }
+th { background: #223953; color: white; }
+tr:target { background: #fff1bd; }
+code { overflow-wrap: anywhere; }
+</style>
+<h1>HW06 · Kết quả Newman run-01</h1>
+<p>Bản trích xuất từ báo cáo JSON thực tế. Mỗi dòng gộp mọi request có cùng ID ca, kể cả bước kiểm tra hậu điều kiện. Request chuẩn bị riêng không được tính là ca.</p>
+<p><strong>123 ca</strong> · 102 đạt · 21 không đạt<br>
+183 request · 222 assertion · 32 assertion không đạt<br>
+Host <code>http://localhost:3000</code> · 01/12/2026 21:15:11 UTC+7 · 47.875 giây<br>
+Header X-Student-Id có giá trị đúng trên 183/183 request.</p>
+<p>SHA-256 JSON nguồn <code>e63e4739624ae937b70433ff0d72ed900ff92cd9bb4b165a03b51baf792b25ee</code></p>
+<table><thead><tr><th>ID ca</th><th>Số request</th><th>HTTP quan sát</th><th>Assertion</th><th>Assertion lỗi</th><th>Kết quả</th></tr></thead><tbody>
+<tr id="CHK-001"><td>CHK-001</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-002"><td>CHK-002</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-003"><td>CHK-003</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-004"><td>CHK-004</td><td>2</td><td>200, 200</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-005"><td>CHK-005</td><td>2</td><td>200, 200</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-006"><td>CHK-006</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-007"><td>CHK-007</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-008"><td>CHK-008</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-009"><td>CHK-009</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-010"><td>CHK-010</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-011"><td>CHK-011</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-012"><td>CHK-012</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-013"><td>CHK-013</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-014"><td>CHK-014</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-015"><td>CHK-015</td><td>1</td><td>200</td><td>2</td><td>2</td><td>FAIL</td></tr>
+<tr id="CHK-016"><td>CHK-016</td><td>1</td><td>200</td><td>2</td><td>2</td><td>FAIL</td></tr>
+<tr id="CHK-017"><td>CHK-017</td><td>1</td><td>200</td><td>2</td><td>2</td><td>FAIL</td></tr>
+<tr id="CHK-018"><td>CHK-018</td><td>1</td><td>200</td><td>2</td><td>2</td><td>FAIL</td></tr>
+<tr id="CHK-019"><td>CHK-019</td><td>1</td><td>200</td><td>2</td><td>2</td><td>FAIL</td></tr>
+<tr id="CHK-020"><td>CHK-020</td><td>1</td><td>200</td><td>2</td><td>2</td><td>FAIL</td></tr>
+<tr id="CHK-021"><td>CHK-021</td><td>1</td><td>200</td><td>2</td><td>2</td><td>FAIL</td></tr>
+<tr id="CHK-022"><td>CHK-022</td><td>1</td><td>200</td><td>2</td><td>2</td><td>FAIL</td></tr>
+<tr id="CHK-023"><td>CHK-023</td><td>1</td><td>400</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-024"><td>CHK-024</td><td>1</td><td>401</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-025"><td>CHK-025</td><td>1</td><td>403</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-026"><td>CHK-026</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-027"><td>CHK-027</td><td>1</td><td>200</td><td>2</td><td>2</td><td>FAIL</td></tr>
+<tr id="CHK-028"><td>CHK-028</td><td>1</td><td>200</td><td>1</td><td>1</td><td>FAIL</td></tr>
+<tr id="CHK-029"><td>CHK-029</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-030"><td>CHK-030</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-031"><td>CHK-031</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-032"><td>CHK-032</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-033"><td>CHK-033</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-034"><td>CHK-034</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-035"><td>CHK-035</td><td>1</td><td>200</td><td>2</td><td>2</td><td>FAIL</td></tr>
+<tr id="CHK-036"><td>CHK-036</td><td>2</td><td>200, 200</td><td>2</td><td>1</td><td>FAIL</td></tr>
+<tr id="CHK-037"><td>CHK-037</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-038"><td>CHK-038</td><td>1</td><td>403</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-039"><td>CHK-039</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="CHK-040"><td>CHK-040</td><td>2</td><td>200, 200</td><td>3</td><td>2</td><td>FAIL</td></tr>
+<tr id="CHK-041"><td>CHK-041</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-001"><td>LOGIN-001</td><td>1</td><td>200</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-002"><td>LOGIN-002</td><td>1</td><td>200</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-003"><td>LOGIN-003</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-004"><td>LOGIN-004</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-005"><td>LOGIN-005</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-006"><td>LOGIN-006</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-007"><td>LOGIN-007</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-008"><td>LOGIN-008</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-009"><td>LOGIN-009</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-010"><td>LOGIN-010</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-011"><td>LOGIN-011</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-012"><td>LOGIN-012</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-013"><td>LOGIN-013</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-014"><td>LOGIN-014</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-015"><td>LOGIN-015</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-016"><td>LOGIN-016</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-017"><td>LOGIN-017</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-018"><td>LOGIN-018</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-019"><td>LOGIN-019</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-020"><td>LOGIN-020</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-021"><td>LOGIN-021</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-022"><td>LOGIN-022</td><td>1</td><td>400</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-023"><td>LOGIN-023</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-024"><td>LOGIN-024</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-025"><td>LOGIN-025</td><td>1</td><td>403</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-026"><td>LOGIN-026</td><td>1</td><td>403</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-027"><td>LOGIN-027</td><td>1</td><td>403</td><td>1</td><td>1</td><td>FAIL</td></tr>
+<tr id="LOGIN-028"><td>LOGIN-028</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-029"><td>LOGIN-029</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-030"><td>LOGIN-030</td><td>1</td><td>401</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-031"><td>LOGIN-031</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-032"><td>LOGIN-032</td><td>1</td><td>200</td><td>1</td><td>1</td><td>FAIL</td></tr>
+<tr id="LOGIN-033"><td>LOGIN-033</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-034"><td>LOGIN-034</td><td>1</td><td>200</td><td>1</td><td>1</td><td>FAIL</td></tr>
+<tr id="LOGIN-035"><td>LOGIN-035</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-036"><td>LOGIN-036</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-037"><td>LOGIN-037</td><td>1</td><td>403</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-038"><td>LOGIN-038</td><td>1</td><td>401</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-039"><td>LOGIN-039</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="LOGIN-040"><td>LOGIN-040</td><td>1</td><td>500</td><td>1</td><td>1</td><td>FAIL</td></tr>
+<tr id="LOGIN-041"><td>LOGIN-041</td><td>1</td><td>401</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-001"><td>ORD-001</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-002"><td>ORD-002</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-003"><td>ORD-003</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-004"><td>ORD-004</td><td>2</td><td>200, 200</td><td>2</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-005"><td>ORD-005</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-006"><td>ORD-006</td><td>3</td><td>200, 200, 200</td><td>3</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-007"><td>ORD-007</td><td>1</td><td>400</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-008"><td>ORD-008</td><td>1</td><td>400</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-009"><td>ORD-009</td><td>1</td><td>400</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-010"><td>ORD-010</td><td>1</td><td>400</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-011"><td>ORD-011</td><td>3</td><td>200, 200, 400</td><td>3</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-012"><td>ORD-012</td><td>1</td><td>400</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-013"><td>ORD-013</td><td>1</td><td>400</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-014"><td>ORD-014</td><td>1</td><td>400</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-015"><td>ORD-015</td><td>1</td><td>400</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-016"><td>ORD-016</td><td>1</td><td>400</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-017"><td>ORD-017</td><td>1</td><td>400</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-018"><td>ORD-018</td><td>1</td><td>400</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-019"><td>ORD-019</td><td>1</td><td>404</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-020"><td>ORD-020</td><td>1</td><td>404</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-021"><td>ORD-021</td><td>1</td><td>404</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-022"><td>ORD-022</td><td>1</td><td>404</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-023"><td>ORD-023</td><td>1</td><td>404</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-024"><td>ORD-024</td><td>1</td><td>400</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-025"><td>ORD-025</td><td>1</td><td>400</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-026"><td>ORD-026</td><td>1</td><td>400</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-027"><td>ORD-027</td><td>1</td><td>400</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-028"><td>ORD-028</td><td>1</td><td>400</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-029"><td>ORD-029</td><td>1</td><td>400</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-030"><td>ORD-030</td><td>1</td><td>400</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-031"><td>ORD-031</td><td>1</td><td>401</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-032"><td>ORD-032</td><td>1</td><td>403</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-033"><td>ORD-033</td><td>1</td><td>200</td><td>1</td><td>1</td><td>FAIL</td></tr>
+<tr id="ORD-034"><td>ORD-034</td><td>1</td><td>200</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-035"><td>ORD-035</td><td>1</td><td>400</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-036"><td>ORD-036</td><td>1</td><td>200</td><td>1</td><td>1</td><td>FAIL</td></tr>
+<tr id="ORD-037"><td>ORD-037</td><td>1</td><td>400</td><td>1</td><td>1</td><td>FAIL</td></tr>
+<tr id="ORD-038"><td>ORD-038</td><td>1</td><td>403</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-039"><td>ORD-039</td><td>1</td><td>404</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-040"><td>ORD-040</td><td>1</td><td>400</td><td>1</td><td>0</td><td>PASS</td></tr>
+<tr id="ORD-041"><td>ORD-041</td><td>1</td><td>200</td><td>1</td><td>1</td><td>FAIL</td></tr>
+</tbody></table>
+</html>
