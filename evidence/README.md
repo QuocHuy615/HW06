@@ -17,6 +17,8 @@ Dùng cùng ID ca/lỗi giữa workbook, Newman, Markdown và GitHub Issues. Ki�
 
 | Ảnh | Nội dung và nguồn |
 | --- | --- |
+| [Hostname của run-01](newman/run-01/02-newman-host.jpg) | Request SETUP-08 tới localhost:3000, HTTP 200. Chụp vùng request trong báo cáo HTML Newman gốc sau khi lọc dữ liệu xác thực. |
+| [Bảng tổng kết run-01](newman/run-01/03-newman-summary.jpg) | Dashboard HTML của cùng lượt chạy với 183 request, 222 assertion và 32 assertion lỗi. |
 | [Tổng hợp Newman run-01](newman/run-01/summary.jpg) | 123 ca, 102 đạt, 21 không đạt. Chụp bản HTML trích từ JSON gốc. |
 | [Postman Console](postman/01-student-id-console.png) | Ảnh gốc do sinh viên chụp. Có log pre-request, header gửi đi và HTTP 200 tại localhost:3000. |
 | [Header X-Student-Id trong Newman](newman/run-01/student-id-header.jpg) | Xác minh theo từng phương thức HTTP trên 183 request từ Newman. |
