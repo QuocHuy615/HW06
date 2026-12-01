@@ -23,4 +23,6 @@ Nguồn quan sát là Newman run-01 trên `http://localhost:3000`, bắt đầu 
 
 ## GitHub Issues và ảnh
 
+[Ảnh ca đại diện cho bảy lỗi](../evidence/issues/newman-findings.jpg) chụp bản đối chiếu từ JSON Newman.
+
 Chưa có URL issue và ảnh đính kèm được xác nhận. Khi thu thập ảnh, giữ ID ca, assertion và mã HTTP để đối chiếu. Che token, mật khẩu và dữ liệu xác thực trước khi đính kèm.

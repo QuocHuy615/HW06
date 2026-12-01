@@ -12,3 +12,16 @@ Dùng cùng ID ca/lỗi giữa workbook, Newman, Markdown và GitHub Issues. Ki�
 ## Newman run-01
 
 [Bản HTML theo ID ca](newman/run-01/case-results.html) và [CSV đối soát](newman/run-01/case-results.csv) được trích từ JSON của lượt chạy thật. HTML và JSON gốc được giữ cục bộ vì báo cáo chứa dữ liệu xác thực. Commit thực thi ban đầu vẫn có các tệp gốc trong lịch sử Git.
+
+## Ảnh đã chụp
+
+| Ảnh | Nội dung và nguồn |
+| --- | --- |
+| [Tổng hợp Newman run-01](newman/run-01/summary.jpg) | 123 ca, 102 đạt, 21 không đạt. Chụp bản HTML trích từ JSON gốc. |
+| [Header X-Student-Id](newman/run-01/student-id-header.jpg) | Xác minh theo từng phương thức HTTP trên 183 request từ Newman. Ảnh Postman Console cần thu riêng. |
+| [Bảy lỗi đã ghi nhận](issues/newman-findings.jpg) | Mã HTTP và assertion lỗi của các ca đại diện, trích từ JSON Newman. |
+| [Smoke cục bộ đạt](ci/local-pass/dashboard.jpg) | Dashboard htmlextra của lượt 11/11 assertion đạt. |
+| [Smoke cục bộ không đạt](ci/local-fail/dashboard.jpg) | Dashboard htmlextra có một assertion lỗi. |
+| [Chi tiết assertion lỗi](ci/local-fail/assertion.jpg) | Assertion minh họa pipeline kiểm tra HTTP ở bước FR-18. |
+
+Ảnh CI ở đây ghi lại các lượt Newman cục bộ. Repo GitHub chưa có lượt Actions hoặc Issues để chụp.

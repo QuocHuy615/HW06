@@ -16,8 +16,8 @@
 
 | Kịch bản | Commit | Kết quả Newman | Báo cáo |
 | --- | --- | --- | --- |
-| Smoke đạt toàn bộ | `56fcb12` | 11/11 assertion đạt, exit 0 | [HTML lượt đạt](../evidence/ci/local-pass/newman.html) |
-| Smoke có đúng một assertion không đạt | `a8f3219` · `codex/ci-one-failure` | 10/11 đạt, exit 1. Assertion HTTP của bước FR-18 được đổi từ 200 sang 201 để minh họa pipeline bắt lỗi. | [HTML lượt không đạt](../evidence/ci/local-fail/newman.html) |
+| Smoke đạt toàn bộ | `56fcb12` | 11/11 assertion đạt, exit 0 | [HTML lượt đạt](../evidence/ci/local-pass/newman.html) · [Ảnh](../evidence/ci/local-pass/dashboard.jpg) |
+| Smoke có đúng một assertion không đạt | `a8f3219` · `codex/ci-one-failure` | 10/11 đạt, exit 1. Assertion HTTP của bước FR-18 được đổi từ 200 sang 201 để minh họa pipeline bắt lỗi. | [HTML lượt không đạt](../evidence/ci/local-fail/newman.html) · [Ảnh](../evidence/ci/local-fail/dashboard.jpg) · [Assertion lỗi](../evidence/ci/local-fail/assertion.jpg) |
 
 Các số liệu trên do Newman chạy với backend EShop thật trong checkout riêng trên máy cục bộ. Bộ 123 ca đầy đủ có 21 ca không đạt trong [run-01](../evidence/newman/run-01/case-results.html). Hai mẫu smoke chỉ chứng minh luồng chính và cách Newman truyền trạng thái thành công/thất bại.
 
