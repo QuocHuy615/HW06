@@ -44,4 +44,12 @@ e1023f0 2026-12-05T10:27:29+07:00 docs(ai-audit): remove case ID citations from 
 97bec63 2026-12-05T10:54:28+07:00 docs: record GitHub Actions URLs and GitHub Issue links
 4a7b6d5 2026-12-05T10:54:28+07:00 docs: refresh git commit log
 d4a21a1 2026-12-05T11:11:33+07:00 docs(ci): update branch name to feature/ci-one-failure
+e9374a7 2026-12-05T11:11:33+07:00 docs: refresh git commit log
+d105e34 2026-12-05T17:44:53+07:00 feat(skill): add EShop API test-case generator
+6fa13d4 2026-12-05T17:44:53+07:00 docs: script the HW06 agent skill video demo
+bb293ce 2026-12-05T19:50:17+07:00 docs: explain the two HW06 video demo prompts
+86165a2 2026-12-05T19:55:08+07:00 docs: add narration for HW06 demo results and output files
+7f2cb68 2026-12-05T19:56:45+07:00 docs: consolidate HW06 video narration into one table
+4417120 2026-12-05T20:29:37+07:00 docs: record video script prompts in HW06 AI audit
+0611fa1 2026-12-05T20:30:00+07:00 docs: add YouTube demo link and refine HW06-02 audit prompt
 
