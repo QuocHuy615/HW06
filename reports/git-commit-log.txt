@@ -1,7 +1,6 @@
-HW06 · Lịch sử commit
+﻿HW06 · Lịch sử commit
 Bản xuất gồm main và nhánh mẫu CI thất bại. Ngày giờ theo múi giờ ghi trong commit.
 Lệnh tạo bản xuất: git log --all --reverse --date=iso-strict --pretty=format:"%h %ad %s"
-
 b704d2f 2026-11-30T21:09:31+07:00 docs: scaffold HW06 scope and submission report
 a93bc9f 2026-11-30T21:09:56+07:00 docs: adapt HW05 AI audit and critique templates
 1f46fce 2026-11-30T21:11:39+07:00 test: scaffold Excel case tracker and Postman collection
@@ -29,3 +28,10 @@ a8f3219 2026-12-01T21:37:39+07:00 ci: demonstrate one failing status assertion
 e249ac8 2026-12-01T21:38:48+07:00 test: link 123 workbook results to Newman evidence
 3d8bb2e 2026-12-01T21:39:17+07:00 docs: record CI samples and draft HW06 generator and critique
 c1dd757 2026-12-01T21:43:32+07:00 docs: export verified draft HW06 PDFs
+68b2f8c 2026-12-01T21:43:32+07:00 docs: refresh HW06 Git log with execution and CI commits
+7a35c1d 2026-12-01T21:56:00+07:00 docs: add screenshots of Newman results and local CI evidence
+8767dd8 2026-12-01T22:11:04+07:00 docs: add student Postman Console evidence
+ed29a48 2026-12-01T22:18:15+07:00 docs: capture hostname and summary from Newman run-01
+87e842a 2026-12-05T10:16:58+07:00 docs(design): add student-drawn Mermaid diagram
+ac0be8c 2026-12-05T10:18:39+07:00 docs: finalize HW06 reports and self-assessment
+
