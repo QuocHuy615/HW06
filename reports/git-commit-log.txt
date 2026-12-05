@@ -52,4 +52,6 @@ bb293ce 2026-12-05T19:50:17+07:00 docs: explain the two HW06 video demo prompts
 7f2cb68 2026-12-05T19:56:45+07:00 docs: consolidate HW06 video narration into one table
 4417120 2026-12-05T20:29:37+07:00 docs: record video script prompts in HW06 AI audit
 0611fa1 2026-12-05T20:30:00+07:00 docs: add YouTube demo link and refine HW06-02 audit prompt
+0b6939f 2026-12-05T20:30:01+07:00 docs: refresh git commit log
+0bf4624 2026-12-05T20:30:40+07:00 docs(ai-audit): rewrite HW06-02 prompt with full context
 
