@@ -16,8 +16,8 @@ Adapted from Med Kharbach, PhD (2026) — AI Use Policy Templates for Higher Edu
 | Student ID: | 23120272 |
 | Class / Cohort: | 23-31 |
 | Assignment ID: | HW06 |
-| Reporting date: | — |
-| AI tool(s) used: | OpenAI Codex |
+| Reporting date: | 05/12/2026 |
+| AI tool(s) used: | OpenAI Codex, Antigravity |
 
 ## 2. Audit Table
 
@@ -42,13 +42,15 @@ Verdict dưới đây là đánh giá sơ bộ của Codex ở cấp lượt tư
 
 ## 4. Conclusion
 
-<!-- Điền sau khi rà soát các lượt của HW06. -->
+Các phiên làm việc với AI giúp rút ngắn thời gian sinh 105 ca nháp và dựng khung collection/CI, nhưng toàn bộ kỳ vọng chưa có căn cứ trong đặc tả (62/105 ca `INCOMPLETE`) đều phải được rà soát, chốt lại theo `README.md` và `api_specification.md` trước khi chạy Newman. Khi thực thi thực tế, sinh viên tự bổ sung 18 ca bảo mật/biên/chuyển trạng thái (`LOGIN-036`–`041`, `CHK-036`–`041`, `ORD-036`–`041`) và phát hiện các lỗi cốt lõi như lộ mật khẩu plaintext (`BUG-02`), tin `total_amount` client (`BUG-05`), thiếu kiểm tra `role=admin` (`BUG-08`) và cho phép user hủy đơn đang giao (`BUG-09`).
 
 ## 5. AI Use Disclosure
 
 I use AI tools for the following tasks.
 
-<!-- Liệt kê các tác vụ thực tế, cách rà soát và nội dung sinh viên tự thực hiện. -->
+- Hỗ trợ đề xuất phạm vi 3 API thuộc 3 pool (`FR-02`, `FR-08`, `FR-18`) và sinh 105 ca kiểm thử nháp ban đầu.
+- Hỗ trợ đối chiếu và cập nhật kết quả audit từng ca, tự động hóa collection Postman, chạy Newman và tổng hợp báo cáo.
+- Sinh viên trực tiếp rà soát toàn bộ 105 ca (`VALID`/`INCOMPLETE`), tự thiết kế thêm 18 ca (`Quốc Huy`), tự vẽ sơ đồ Mermaid trình sinh ca trong `agent-skill/design.md`, kiểm chứng kết quả chạy thật trên SUT và chịu trách nhiệm toàn bộ nội dung nộp bài.
 
 ## Signature
 
@@ -59,8 +61,8 @@ I use AI tools for the following tasks.
 | Class / Cohort: | 23-31 |
 | Course: | CS423 / CSC13003 – Software Testing |
 | Instructor: | — |
-| Date: | — |
-| Signature: | — |
+| Date: | 05/12/2026 |
+| Signature: | Lê Quốc Huy |
 
 ## References
 

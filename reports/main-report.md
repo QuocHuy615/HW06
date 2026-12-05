@@ -5,9 +5,9 @@
 | Sinh viên | Lê Quốc Huy |
 | MSSV | 23120272 |
 | Lớp | 23-31 |
-| Repo bài làm công khai | — |
-| Phiên bản SUT (commit) | — |
-| Ngày báo cáo | 01/12/2026 |
+| Repo bài làm công khai | https://github.com/QuocHuy615/HW06 |
+| Phiên bản SUT (commit) | `85af3ba875c88283615e22cb108f13e2fccaf0e9` |
+| Ngày báo cáo | 05/12/2026 |
 
 ## 1. Phạm vi và cơ sở kiểm thử
 

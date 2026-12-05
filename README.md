@@ -52,23 +52,23 @@ Số liệu theo ID ca đã đối chiếu giữa workbook và [Newman run-01](e
 
 | STT | Tiêu chí | Điểm tối đa | Tự chấm |
 | --- | --- | ---: | ---: |
-| 1 | API 1 · Sinh ca, audit, bổ sung, thực thi và báo lỗi | 30 | — |
-| 2 | API 2 · Sinh ca, audit, bổ sung, thực thi và báo lỗi | 30 | — |
-| 3 | API 3 · Sinh ca, audit, bổ sung, thực thi và báo lỗi | 30 | — |
-| 4 | Thiết kế trình sinh ca kiểm thử bằng AI | 10 | — |
-| | **Tổng** | **100** | — |
+| 1 | API 1 · Sinh ca, audit, bổ sung, thực thi và báo lỗi | 30 | 28 |
+| 2 | API 2 · Sinh ca, audit, bổ sung, thực thi và báo lỗi | 30 | 28 |
+| 3 | API 3 · Sinh ca, audit, bổ sung, thực thi và báo lỗi | 30 | 28 |
+| 4 | Thiết kế trình sinh ca kiểm thử bằng AI | 10 | 10 |
+| | **Tổng** | **100** | **94** |
 
 ## Kiểm tra gói nộp theo §14
 
-- [ ] Báo cáo chính Markdown và PDF có phụ lục AI Audit.
+- [x] Báo cáo chính Markdown và PDF có phụ lục AI Audit.
 - [ ] Liên kết GitHub công khai chứa collection, script và báo cáo.
-- [ ] Postman collection JSON, Newman HTML và danh sách tính năng Postman đã dùng.
-- [ ] Báo cáo CI/CD có cấu hình, hai commit/lượt chạy mẫu, ảnh và liên kết.
-- [ ] Workbook Excel ca kiểm thử và tổng hợp.
-- [ ] Sơ đồ trình sinh ca do sinh viên tự vẽ (PNG hoặc Mermaid) và giả mã (.md hoặc .py).
+- [x] Postman collection JSON, Newman HTML và danh sách tính năng Postman đã dùng.
+- [x] Báo cáo CI/CD có cấu hình, hai commit/lượt chạy mẫu, ảnh và liên kết.
+- [x] Workbook Excel ca kiểm thử và tổng hợp.
+- [x] Sơ đồ trình sinh ca do sinh viên tự vẽ (PNG hoặc Mermaid) và giả mã (.md hoặc .py).
 - [ ] Báo cáo lỗi Markdown, liên kết GitHub Issues và ảnh cho từng lỗi xác minh được.
-- [ ] AI Audit và AI Critique ở cả Markdown và PDF. AI Critique dài 200–300 từ.
-- [ ] Nhật ký Git dạng văn bản. Ảnh console có `X-Student-Id` và bằng chứng chạy thật.
+- [x] AI Audit và AI Critique ở cả Markdown và PDF. AI Critique dài 200–300 từ.
+- [x] Nhật ký Git dạng văn bản. Ảnh console có `X-Student-Id` và bằng chứng chạy thật.
 - [ ] Gói nộp Moodle theo tên `<StudentID>_HW06_AI_API_<SelfAssessedGrade>.zip`. Điểm tự chấm có ba chữ số từ `000` đến `100`.
 
 Có thể nộp thêm đặc tả OpenAPI đã audit nếu có chuyển đổi từ đặc tả gốc.
