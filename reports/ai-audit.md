@@ -19,7 +19,17 @@ Adapted from Med Kharbach, PhD (2026) — AI Use Policy Templates for Higher Edu
 | Reporting date: | 05/12/2026 |
 | AI tool(s) used: | OpenAI Codex, Antigravity |
 
-## 2. Audit Table
+## 2. Instructions (read before filling)
+
+- Add one row per AI-generated artifact (test case, script, checklist, OpenAPI spec, JMeter plan, etc.).
+- Paste the verbatim prompt — DO NOT paraphrase.
+- Paste the verbatim AI output (or include a labelled screenshot in the report).
+- Tag the verdict: `VALID` / `INVALID` / `INCOMPLETE`.
+- Reasoning must cite a course slide, ISTQB section, or technical RFC.
+- Show the corrected artifact with the change highlighted.
+- Sample rows are in italic — replace them before submission.
+
+## 3. Audit Table — one row per artifact
 
 Ghi công cụ, ngày giờ (UTC+7), prompt và đầu ra của từng lượt dùng AI cho HW06. Khi đầu ra dài, ghi chú tóm tắt và đính kèm bản đầy đủ hoặc liên kết có thể mở. Sinh viên điền Verdict, lý do và phần chỉnh sửa sau khi rà soát.
 
@@ -30,7 +40,7 @@ Ghi công cụ, ngày giờ (UTC+7), prompt và đầu ra của từng lượt d
 | **Tool: OpenAI Codex**<br>**Time: 01/12/2026 (UTC+7)**<br><br>**Prompt:**<br>**"Dựa trên kết quả chạy Newman và Postman đã thực thi cho 123 ca kiểm thử (FR-02, FR-08, FR-18), hãy đối chiếu kết quả JSON theo từng ID ca trong workbook `test-cases/hw06-test-cases.xlsx`, tổng hợp và ghi nhận các lỗi đã xác minh vào `reports/bug-report.md`, đồng thời thiết lập workflow CI/CD chạy Newman smoke test (1 lượt đạt toàn bộ và 1 lượt có 1 assertion lỗi) và cập nhật báo cáo chính `reports/main-report.md`."** | HW06-02 · Đối soát thực thi và CI<br>123 ca, 102 đạt, 21 không đạt. Ghi 7 lỗi có căn cứ, 2 quan sát chờ chốt và 2 lượt smoke cục bộ. [Báo cáo chính](main-report.md) · [CI/CD](ci-cd.md) | INCOMPLETE | Đối chiếu cùng ID ca giữa báo cáo JSON và workbook và tách lỗi theo hiện tượng là đúng, nhưng mới có lượt CI cục bộ, chưa có URL GitHub Actions và GitHub Issues thật. | Đã rà soát bảng tổng hợp, tách rõ 7 lỗi xác minh với 2 quan sát chờ chốt, rồi đẩy lên GitHub để lấy link Actions và mở 7 Issues thật. |
 | **Tool: OpenAI Codex**<br>**Time: 05/12/2026 (UTC+7)**<br><br>**Prompt:**<br>**"thiết kế cho tôi agent skill theo đề bài và kịch bản quay video luôn"** | HW06-03 · Agent Skill sinh ca và kịch bản demo FR-08<br>Tạo skill và kịch bản quay 4–5 phút cho checkout, có hai prompt để phân tích đặc tả và sinh ca. [Skill](../.agents/skills/eshop-api-case-generator/SKILL.md) · [Kịch bản](../agent-skill/video-script.md) | VALID | Đọc đúng yêu cầu §7, nối quy trình sinh ca với đặc tả và kiểm tra cấu trúc đầu ra bằng validator trên dữ liệu thử. | Đã tự vẽ sơ đồ Mermaid vào `agent-skill/design.md`, kiểm tra lại skill và quay video demo: https://youtu.be/uoYY1FtDYps. |
 
-## 3. Summary of AI Accuracy
+## 4. Summary of AI Accuracy
 
 Bảng tổng hợp đánh giá cho cả 4 lượt tương tác AI trong HW06 (phần audit chi tiết từng ca trong 105 ca được thực hiện riêng ở workbook Excel theo §6):
 
@@ -41,11 +51,11 @@ Bảng tổng hợp đánh giá cho cả 4 lượt tương tác AI trong HW06 (p
 | INVALID (wrong, rejected) | 0 | 0% |
 | INCOMPLETE (acceptable after edits) | 2 | 50% |
 
-## 4. Reflection (Patterns Observed)
+## 5. Conclusion — When should AI be used (or not)?
 
 AI shone at rapidly structuring 105 initial draft test cases across FR-02, FR-08, and FR-18, applying equivalence partitioning, boundary values, and state-machine transitions while maintaining traceability to the specification. However, AI frequently failed when the specification was silent or ambiguous: 62 of 105 cases were marked `INCOMPLETE` because AI either omitted concrete HTTP error codes and JSON error schemas or mixed frontend HTML5 validation rules (e.g., `type="email"`) with backend API behavior. It also missed deeper security and chained edge cases such as price tampering, role escalation, and double-submit checkout. For future API testing, I recommend using AI only for structured draft generation, then enforcing strict clause-by-clause human auditing before scripting Postman assertions.
 
-## 5. AI Use Disclosure
+## 6. Mandatory Disclosure (paste verbatim)
 
 I use AI tools for the following tasks.
 
