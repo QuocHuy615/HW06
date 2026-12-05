@@ -58,6 +58,41 @@ Từ thư mục `D:/Testing/HW06`, mở terminal và chạy lại validator nế
 python -X utf8 .agents/skills/eshop-api-case-generator/scripts/validate_cases.py agent-skill/demo/fr-08/cases.tsv --feature FR-08 --min-cases 35 --require partition --require auth --require postcondition
 ```
 
+
+## Lời thoại sau khi Codex trả kết quả
+
+### 1. Sau Prompt 1 · Giữ màn hình ở bảng trong chat
+
+Đưa chuột qua cột nguồn tham chiếu, rồi dừng ở dòng `total_amount`.
+
+> “Bảng này cho mình thấy từng kỳ vọng lấy từ đâu. Ở dòng tổng tiền, FR-08 yêu cầu backend tự tính từ giỏ, nhưng ví dụ request vẫn có trường total_amount. Mình cần xác nhận API từ chối request có trường đó hay nhận request rồi bỏ qua giá trị. Mình sẽ yêu cầu skill ghi lại câu hỏi này khi sinh ca.”
+
+### 2. Sau Prompt 2 · Chỉ hai file Codex vừa tạo
+
+Giữ màn hình ở phản hồi cuối của Codex, rồi mở thư mục `agent-skill/demo/fr-08/` trong trình soạn thảo.
+
+> “Codex đã dùng bảng vừa phân tích để sinh ca cho checkout. Thư mục demo có hai file. Mình mở cases.tsv trước để xem các ca, rồi dùng coverage.md để tra những điểm còn cần rà soát.”
+
+### 3. Khi mở `cases.tsv` · Chỉ hai ca cụ thể
+
+Chỉ hàng tiêu đề để người xem thấy ID ca, tham chiếu, dữ liệu và kết quả mong đợi. Sau đó đưa chuột lần lượt tới một dòng `READY` và một dòng `OPEN`. Nếu tệp khó đọc ngang, cuộn tới cột **Kết quả mong đợi** và đọc ID ca trước khi cuộn.
+
+> “Đây là một bảng chứa toàn bộ ca nháp. Ca xóa giỏ được đánh dấu READY vì FR-08 nói rõ giỏ phải rỗng sau checkout thành công. Ca liên quan đến total_amount mang nhãn OPEN vì cách xử lý trường đó còn chưa rõ. Mã GAP ở đầu kết quả mong đợi dẫn mình đến chỗ giải thích trong file tiếp theo.”
+
+### 4. Khi mở `coverage.md` · Tra đúng mã GAP vừa thấy
+
+Tìm mã `GAP` của ca `OPEN` ở cảnh trước. Chỉ câu hỏi cần chốt và ID ca liên kết với nó.
+
+> “Mình tra mã GAP của ca vừa xem. Ở đây có nguồn yêu cầu, câu hỏi cần xác nhận và ID các ca bị ảnh hưởng. Khi chốt được hành vi của API, mình sẽ cập nhật kỳ vọng cho các ca đó rồi mới viết assertion.”
+
+### 5. Kết video · Hiện kết quả validator
+
+Đưa terminal lên màn hình và đọc số ca, số `OPEN` thực tế. Thay phần trong ngoặc vuông bằng số hiện trên terminal.
+
+> “Lần demo này sinh được [số ca] ca nháp, trong đó [số OPEN] ca cần rà soát. Validator kiểm tra cấu trúc của bảng và các nhóm kỹ thuật trong tệp. Sau đó mình vẫn đối chiếu kỳ vọng nghiệp vụ với đặc tả trước khi đưa ca vào bộ kiểm thử.”
+
+Dùng đúng ID, mã GAP và số ca trong lần bạn quay. Nếu ca `total_amount` có mã khác ví dụ trong kịch bản, giữ mã Codex vừa sinh.
+
 ## Sau khi quay
 
 Xem lại đoạn thể hiện hai tài liệu đầu vào, prompt, đầu ra thật và lời giải thích của bạn. Khi video lên YouTube, thêm URL vào mục **Minh họa trên một API** trong [design.md](design.md). Nếu phần mô tả dùng số liệu, lấy số từ lần quay.
