@@ -70,6 +70,6 @@ Newman ghi nhận **183 request**, **222 assertion** và **32 assertion lỗi**.
 
 ## Phụ lục
 
-- A · [AI Audit Report](ai-audit.md) · [Nhật ký sinh ca với AI](ai-interactions.md)
+- A · [AI Audit Report](ai-audit.md)
 - B · [AI Critique](ai-critique.md)
 - C · [Git commit log](git-commit-log.txt)
