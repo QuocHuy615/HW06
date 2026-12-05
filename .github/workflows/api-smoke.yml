@@ -2,10 +2,9 @@ name: EShop API smoke
 
 on:
   push:
-    paths:
-      - '.github/workflows/api-smoke.yml'
-      - 'postman/hw06-smoke.postman_collection.json'
-      - 'scripts/prepare-ci-env.py'
+    branches:
+      - main
+      - codex/ci-one-failure
   workflow_dispatch:
 
 permissions:
