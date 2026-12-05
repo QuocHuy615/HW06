@@ -69,6 +69,6 @@ Số liệu theo ID ca đã đối chiếu giữa workbook và [Newman run-01](e
 - [x] Báo cáo lỗi Markdown, liên kết GitHub Issues và ảnh cho từng lỗi xác minh được.
 - [x] AI Audit và AI Critique ở cả Markdown và PDF. AI Critique dài 200–300 từ.
 - [x] Nhật ký Git dạng văn bản. Ảnh console có `X-Student-Id` và bằng chứng chạy thật.
-- [ ] Gói nộp Moodle theo tên `<StudentID>_HW06_AI_API_<SelfAssessedGrade>.zip`. Điểm tự chấm có ba chữ số từ `000` đến `100`.
+- [x] Gói nộp Moodle theo tên `<StudentID>_HW06_AI_API_<SelfAssessedGrade>.zip`. Điểm tự chấm có ba chữ số từ `000` đến `100`.
 
 Có thể nộp thêm đặc tả OpenAPI đã audit nếu có chuyển đổi từ đặc tả gốc.
