@@ -21,8 +21,11 @@
 
 Các số liệu trên do Newman chạy với backend EShop thật trong checkout riêng trên máy cục bộ. Bộ 123 ca đầy đủ có 21 ca không đạt trong [run-01](../evidence/newman/run-01/case-results.html). Hai mẫu smoke chỉ chứng minh luồng chính và cách Newman truyền trạng thái thành công/thất bại.
 
-## Trạng thái GitHub Actions
+## Lượt chạy trên GitHub Actions
 
-Hai commit mẫu hiện ở repo cục bộ. Chưa có URL lượt chạy hoặc ảnh trên GitHub Actions. Báo cáo Newman thô có dữ liệu xác thực trong lịch sử Git cục bộ, nên cần bản lịch sử công bố đã làm sạch trước khi gửi lên repo công khai.
+| Kịch bản | Nhánh / Commit | Kết quả | Liên kết GitHub Actions |
+| --- | --- | --- | --- |
+| Smoke đạt toàn bộ | `main` (`0bc000e`) | `success` (11/11 đạt) | https://github.com/QuocHuy615/HW06/actions/runs/47475517539 |
+| Smoke có đúng một assertion không đạt | `codex/ci-one-failure` (`327eb59`) | `failure` (10/11 đạt, 1 lỗi assertion) | https://github.com/QuocHuy615/HW06/actions/runs/47475522573 |
 
 [Tài liệu workflow GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) · [Cấu hình reporter htmlextra](https://github.com/DannyDainton/newman-reporter-htmlextra)

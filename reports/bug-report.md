@@ -25,4 +25,12 @@ Nguồn quan sát là Newman run-01 trên `http://localhost:3000`, bắt đầu 
 
 [Ảnh ca đại diện cho bảy lỗi](../evidence/issues/newman-findings.jpg) chụp bản đối chiếu từ JSON Newman.
 
-Chưa có URL issue và ảnh đính kèm được xác nhận. Khi thu thập ảnh, giữ ID ca, assertion và mã HTTP để đối chiếu. Che token, mật khẩu và dữ liệu xác thực trước khi đính kèm.
+| ID lỗi | GitHub Issue |
+| --- | --- |
+| BUG-01 | https://github.com/QuocHuy615/HW06/issues/1 |
+| BUG-02 | https://github.com/QuocHuy615/HW06/issues/2 |
+| BUG-03 | https://github.com/QuocHuy615/HW06/issues/3 |
+| BUG-04 | https://github.com/QuocHuy615/HW06/issues/4 |
+| BUG-05 | https://github.com/QuocHuy615/HW06/issues/5 |
+| BUG-08 | https://github.com/QuocHuy615/HW06/issues/6 |
+| BUG-09 | https://github.com/QuocHuy615/HW06/issues/7 |
