@@ -34,4 +34,12 @@ c1dd757 2026-12-01T21:43:32+07:00 docs: export verified draft HW06 PDFs
 ed29a48 2026-12-01T22:18:15+07:00 docs: capture hostname and summary from Newman run-01
 87e842a 2026-12-05T10:16:58+07:00 docs(design): add student-drawn Mermaid diagram
 ac0be8c 2026-12-05T10:18:39+07:00 docs: finalize HW06 reports and self-assessment
+266a627 2026-12-05T10:18:59+07:00 docs: refresh git commit log
+28c1380 2026-12-05T10:25:13+07:00 docs(ai-audit): align sections 5 and 6 with required template
+e1023f0 2026-12-05T10:27:29+07:00 docs(ai-audit): remove case ID citations from disclosure
+2fd6e55 2026-12-05T10:27:47+07:00 docs(ai-audit): remove case ID citations from disclosure
+4a91053 2026-12-05T10:34:49+07:00 chore: remove redundant gitkeep, raw Newman reports, and broken link
+0bc000e 2026-12-05T10:40:06+07:00 ci: trigger smoke workflow on branch push
+327eb59 2026-12-05T10:40:41+07:00 ci: trigger smoke workflow with one failing assertion
+97bec63 2026-12-05T10:54:28+07:00 docs: record GitHub Actions URLs and GitHub Issue links
 
