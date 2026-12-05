@@ -60,4 +60,6 @@ c4ccb50 2026-12-05T20:33:39+07:00 docs: refresh git commit log
 65ea9cc 2026-12-05T20:35:05+07:00 docs(ai-audit): update verdicts, student fix phrasing, and summary
 068e780 2026-12-05T20:35:05+07:00 docs: refresh git commit log
 b1f4d2e 2026-12-05T20:40:25+07:00 docs(ai-audit): match sections 1-6 to AI-02 docx template
+1006e33 2026-12-05T20:40:26+07:00 docs: refresh git commit log
+d1dd518 2026-12-05T20:41:48+07:00 docs(ai-audit): match References section to AI-02 template
 
