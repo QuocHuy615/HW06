@@ -1,12 +1,16 @@
 # Thiết kế trình sinh ca kiểm thử API bằng AI
 
+- **Agent Skill:** [eshop-api-case-generator](../.agents/skills/eshop-api-case-generator/SKILL.md)
+- **Video demo (YouTube):** https://youtu.be/uoYY1FtDYps
+- **Kịch bản quay demo:** [video-script.md](video-script.md)
+
 ## Đầu vào, đầu ra và quyết định thiết kế
 
 - Đầu vào gồm đặc tả FR, hợp đồng API, phạm vi endpoint và các kỹ thuật cần áp dụng theo đề.
 - Đầu ra gồm bảng ca nháp với ID, tham chiếu yêu cầu, kỹ thuật, điều kiện trước, dữ liệu, các bước và kỳ vọng. Mỗi kỳ vọng chưa có đủ căn cứ được gắn cờ để rà soát.
 - Bộ sinh dùng quy tắc đã chốt để chọn các lớp tương đương, biên và cạnh chuyển trạng thái. AI hỗ trợ diễn đạt ca, gợi ý dữ liệu giả và phát hiện phần thiếu căn cứ. Sinh viên quyết định ca nào được đưa vào thực thi.
 
-## Sơ đồ do sinh viên tự thiết kế
+## Sơ đồ
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"14px","lineColor":"#64748b"},"flowchart":{"curve":"basis","nodeSpacing":35,"rankSpacing":40}}}%%

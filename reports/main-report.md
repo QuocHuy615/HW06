@@ -66,7 +66,9 @@ Newman ghi nhận **183 request**, **222 assertion** và **32 assertion lỗi**.
 
 ## 5. Thiết kế trình sinh ca kiểm thử bằng AI
 
-[Thiết kế, sơ đồ tự vẽ và giả mã](../agent-skill/design.md). [Agent Skill](../.agents/skills/eshop-api-case-generator/SKILL.md) nhận đặc tả FR và hợp đồng API, rồi sinh ca nháp và báo cáo độ phủ. [Kịch bản video demo FR-08](../agent-skill/video-script.md).
+- [Thiết kế, sơ đồ tự vẽ và giả mã](../agent-skill/design.md)
+- [Agent Skill tái sử dụng](../.agents/skills/eshop-api-case-generator/SKILL.md)
+- Video demo (YouTube): https://youtu.be/uoYY1FtDYps [Agent Skill](../.agents/skills/eshop-api-case-generator/SKILL.md) nhận đặc tả FR và hợp đồng API, rồi sinh ca nháp và báo cáo độ phủ. [Kịch bản video demo FR-08](../agent-skill/video-script.md).
 
 ## Phụ lục
 
