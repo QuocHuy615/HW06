@@ -8,7 +8,92 @@
 
 ## Sơ đồ do sinh viên tự thiết kế
 
-<!-- Chèn liên kết PNG hoặc Mermaid do sinh viên tự vẽ theo §7 và §11. -->
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"14px","lineColor":"#64748b"},"flowchart":{"curve":"basis","nodeSpacing":35,"rankSpacing":40}}}%%
+flowchart TD
+    START(["BẮT ĐẦU"]):::terminal
+    INPUT[/"Yêu cầu · Hợp đồng · Endpoint"/]:::io
+
+    START --> INPUT
+
+    subgraph P1["01 — PHÂN TÍCH YÊU CẦU"]
+        direction TB
+        A("Lập bảng truy vết")
+        B("Xác định quy tắc thiếu<br/>hoặc mâu thuẫn")
+        C("Khởi tạo bộ ca kiểm thử")
+        A --> B --> C
+    end
+
+    INPUT --> A
+
+    subgraph P2["02 — SINH CA KIỂM THỬ"]
+        direction TB
+        D{"Còn tham số?"}
+        E("Phân chia lớp tương đương")
+        F("Sinh ca đại diện")
+        G("Sinh ca tại và quanh biên")
+        H{"Có ma trận<br/>trạng thái?"}
+        I("Sinh ca chuyển trạng thái")
+        J("Sinh ca hợp đồng,<br/>xác thực và vai trò")
+        K("Sinh ca schema<br/>và hậu điều kiện")
+
+        D -->|Có| E --> F --> G
+        G --> D
+        D -->|Không| H
+        H -->|Có| I --> J
+        H -->|Không| J
+        J --> K
+    end
+
+    C --> D
+
+    subgraph P3["03 — CHUẨN HÓA VÀ RÀ SOÁT"]
+        direction TB
+        L("Loại ca trùng<br/>và bảo toàn truy vết")
+        M{"Còn ca kiểm thử?"}
+        N("Gán ID và nguồn")
+        O{"Kỳ vọng phụ thuộc<br/>khoảng trống?"}
+        P("Đánh dấu cần rà soát"):::warning
+
+        L --> M
+        M -->|Có| N --> O
+        O -->|Có| P --> M
+        O -->|Không| M
+    end
+
+    K --> L
+
+    subgraph P4["04 — KẾT QUẢ ĐẦU RA"]
+        direction TB
+        Q["Bộ ca kiểm thử"]:::result
+        R["Báo cáo độ phủ"]:::result
+        S["Danh sách khoảng trống"]:::result
+    end
+
+    M -->|Không| Q & R & S
+    Q & R & S --> END(["KẾT THÚC"]):::terminal
+
+    classDef terminal fill:#1e293b,stroke:#1e293b,color:#ffffff,stroke-width:2px;
+    classDef io fill:#dbeafe,stroke:#60a5fa,color:#1e3a8a;
+    classDef analysis fill:#ffffff,stroke:#60a5fa,color:#1e3a8a,stroke-width:1.5px;
+    classDef generate fill:#ffffff,stroke:#a78bfa,color:#4c1d95,stroke-width:1.5px;
+    classDef review fill:#ffffff,stroke:#f59e0b,color:#78350f,stroke-width:1.5px;
+    classDef decision fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:1.5px;
+    classDef warning fill:#ffe4e6,stroke:#fb7185,color:#9f1239;
+    classDef result fill:#dcfce7,stroke:#4ade80,color:#14532d;
+
+    class A,B,C analysis;
+    class E,F,G,I,J,K generate;
+    class L,N review;
+    class D,H,M,O decision;
+
+    style P1 fill:#eff6ff,stroke:#93c5fd,color:#1e40af,stroke-width:1.5px
+    style P2 fill:#f5f3ff,stroke:#c4b5fd,color:#5b21b6,stroke-width:1.5px
+    style P3 fill:#fffbeb,stroke:#fcd34d,color:#92400e,stroke-width:1.5px
+    style P4 fill:#f0fdf4,stroke:#86efac,color:#166534,stroke-width:1.5px
+
+    linkStyle default stroke:#64748b,stroke-width:1.5px;
+```
 
 ## Giả mã
 
