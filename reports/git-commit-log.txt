@@ -42,4 +42,6 @@ e1023f0 2026-12-05T10:27:29+07:00 docs(ai-audit): remove case ID citations from 
 0bc000e 2026-12-05T10:40:06+07:00 ci: trigger smoke workflow on branch push
 327eb59 2026-12-05T10:40:41+07:00 ci: trigger smoke workflow with one failing assertion
 97bec63 2026-12-05T10:54:28+07:00 docs: record GitHub Actions URLs and GitHub Issue links
+4a7b6d5 2026-12-05T10:54:28+07:00 docs: refresh git commit log
+d4a21a1 2026-12-05T11:11:33+07:00 docs(ci): update branch name to feature/ci-one-failure
 
