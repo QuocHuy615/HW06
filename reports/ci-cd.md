@@ -17,7 +17,7 @@
 | Kịch bản | Commit | Kết quả Newman | Báo cáo |
 | --- | --- | --- | --- |
 | Smoke đạt toàn bộ | `56fcb12` | 11/11 assertion đạt, exit 0 | [HTML lượt đạt](../evidence/ci/local-pass/newman.html) · [Ảnh](../evidence/ci/local-pass/dashboard.jpg) |
-| Smoke có đúng một assertion không đạt | `a8f3219` · `codex/ci-one-failure` | 10/11 đạt, exit 1. Assertion HTTP của bước FR-18 được đổi từ 200 sang 201 để minh họa pipeline bắt lỗi. | [HTML lượt không đạt](../evidence/ci/local-fail/newman.html) · [Ảnh](../evidence/ci/local-fail/dashboard.jpg) · [Assertion lỗi](../evidence/ci/local-fail/assertion.jpg) |
+| Smoke có đúng một assertion không đạt | `a8f3219` · `feature/ci-one-failure` | 10/11 đạt, exit 1. Assertion HTTP của bước FR-18 được đổi từ 200 sang 201 để minh họa pipeline bắt lỗi. | [HTML lượt không đạt](../evidence/ci/local-fail/newman.html) · [Ảnh](../evidence/ci/local-fail/dashboard.jpg) · [Assertion lỗi](../evidence/ci/local-fail/assertion.jpg) |
 
 Các số liệu trên do Newman chạy với backend EShop thật trong checkout riêng trên máy cục bộ. Bộ 123 ca đầy đủ có 21 ca không đạt trong [run-01](../evidence/newman/run-01/case-results.html). Hai mẫu smoke chỉ chứng minh luồng chính và cách Newman truyền trạng thái thành công/thất bại.
 
@@ -26,6 +26,6 @@ Các số liệu trên do Newman chạy với backend EShop thật trong checkou
 | Kịch bản | Nhánh / Commit | Kết quả | Liên kết GitHub Actions |
 | --- | --- | --- | --- |
 | Smoke đạt toàn bộ | `main` (`0bc000e`) | `success` (11/11 đạt) | https://github.com/QuocHuy615/HW06/actions/runs/47475517539 |
-| Smoke có đúng một assertion không đạt | `codex/ci-one-failure` (`327eb59`) | `failure` (10/11 đạt, 1 lỗi assertion) | https://github.com/QuocHuy615/HW06/actions/runs/47475522573 |
+| Smoke có đúng một assertion không đạt | `feature/ci-one-failure` (`327eb59`) | `failure` (10/11 đạt, 1 lỗi assertion) | https://github.com/QuocHuy615/HW06/actions/runs/47475522573 |
 
 [Tài liệu workflow GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) · [Cấu hình reporter htmlextra](https://github.com/DannyDainton/newman-reporter-htmlextra)
