@@ -21,7 +21,7 @@ Dùng đăng nhập để lấy JWT của khách hàng và admin. Checkout trả
 | [reports/ci-cd.md](reports/ci-cd.md) | Cấu hình và hai lượt CI/CD có bằng chứng |
 | [reports/bug-report.md](reports/bug-report.md) | Lỗi đã xác minh, liên kết GitHub Issues và ảnh |
 | [evidence/README.md](evidence/README.md) | Vị trí lưu kết quả Newman, ảnh console và ảnh CI/Issues |
-| [agent-skill/design.md](agent-skill/design.md) | Chỗ điền thiết kế và giả mã do sinh viên xây dựng |
+| [Thiết kế và giả mã](agent-skill/design.md) · [Agent Skill](.agents/skills/eshop-api-case-generator/SKILL.md) · [Kịch bản video](agent-skill/video-script.md) | Trình sinh ca kiểm thử và hướng dẫn demo FR-08 |
 | [reports/git-commit-log.txt](reports/git-commit-log.txt) | Bản xuất lịch sử commit |
 
 ## Các mốc commit theo §12

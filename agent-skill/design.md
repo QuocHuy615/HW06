@@ -124,3 +124,9 @@ SINH_CA(yeu_cau, hop_dong, endpoint_da_chon):
 ```
 
 Ví dụ với FR-08, bộ sinh đọc quy tắc tính tổng từ giỏ và so với request mẫu có `total_amount`. Ca nháp cần nêu điều kiện tổng đơn tính từ giỏ. Chính sách bỏ qua hoặc từ chối trường do client gửi được đưa vào danh sách cần chốt.
+
+## Minh họa trên một API
+
+Demo dùng **FR-08 · POST /api/checkout**. [Agent Skill](../.agents/skills/eshop-api-case-generator/SKILL.md) sinh bộ ca nháp và báo cáo độ phủ theo đặc tả. [Kịch bản quay video](video-script.md) có prompt cho hai bước, các cảnh quay và lệnh kiểm tra TSV.
+
+<!-- Thêm URL YouTube sau khi quay và đăng video. -->
