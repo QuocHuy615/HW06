@@ -17,7 +17,7 @@ Adapted from Med Kharbach, PhD (2026) — AI Use Policy Templates for Higher Edu
 | Class / Cohort: | 23-31 |
 | Assignment ID: | HW06 |
 | Reporting date: | 05/12/2026 |
-| AI tool(s) used: | OpenAI Codex, Antigravity |
+| AI tool(s) used: | OpenAI Codex |
 
 ## 2. Instructions (read before filling)
 
@@ -69,11 +69,16 @@ The initial 105 draft test cases, Newman automation scripts, and report template
 | Student ID: | 23120272 |
 | Class / Cohort: | 23-31 |
 | Course: | CS423 / CSC13003 – Software Testing |
-| Instructor: | — |
+| Instructor: | Hồ Tuấn Thanh |
 | Date: | 05/12/2026 |
 | Signature: | Huy |
 
 ## References
 
-- FIT@HCMUS. *[AI-02] AI Audit Report (English), 2026 v1.0*. Mẫu báo cáo môn Software Testing.
-- FIT@HCMUS. *2026 HW06 API Testing (English)*, §9–11 và §14.
+- Kharbach, M. (2026). AI Use Policy Templates for Higher Education. CC BY-NC-SA 4.0.
+- ISTQB Foundation Level Syllabus (latest version).
+- Hardman, P. (2025). A Post-AI Learning Taxonomy.
+- Fuster Rabella, M. (2025). OECD Education Working Paper No. 338.
+- Perkins, M., Roe, J., & Furze, L. (2025). AI Assessment Scale.
+- Anthropic (2025). Building reliable AI test agents — engineering blog.
+- DeepEval & Promptfoo documentation — testing frameworks for LLM systems.
